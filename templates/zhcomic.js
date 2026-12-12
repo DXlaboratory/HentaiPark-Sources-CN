@@ -395,14 +395,14 @@ Park.register(
     },
 
     cleanTitle(text) {
-      let t = String(text || '')
-        .replace(/\s+/g, ' ')
-        .trim();
+      const t = String(text || '').replace(/\s+/g, ' ').trim();
       if (!t) return '';
-      t = t.replace(/\s*漫画_\d+.*$/, '');
-      t = t.replace(/^[^_]{0,40}漫画_(\d+)[^_]*_/, (m, n) => '');
-      t = t.replace(/\s*[-_|｜]\s*(在线漫画|漫画|看漫画|动漫屋|极速漫画).*$/i, '');
-      return t.trim();
+      // dm5 / 1kkk 的 <title> 形如「海贼王漫画_1201连载中_..._极速漫画」
+      const m = /^(.*?)漫画_\d/.exec(t);
+      if (m && m[1].trim()) return m[1].trim();
+      return t
+        .replace(/\s*[-_|｜]\s*(在线漫画|免费漫画|看漫画|动漫屋|极速漫画|包子漫畫|漫画柜).*$/i, '')
+        .trim();
     },
 
     detailTitleOf(doc) {
@@ -438,10 +438,19 @@ Park.register(
       return '';
     },
 
-    chaptersOf(doc, pageUrl) {
+    syntheticChapter(id) {
+      if (!this.syntheticTpl) return null;
+      const num = (String(id).match(/(\d+)\s*$/) || [])[1] || '';
+      const href = this.syntheticTpl.replace('{id}', String(id)).replace('{num}', num);
+      if (!href) return null;
+      return {id: href, title: this.syntheticLabel || '第 1 页', url: this.abs(href)};
+    },
+
+    chaptersOf(doc, pageUrl, detailId) {
       const out = [];
       const seen = new Set();
-      for (const a of doc.querySelectorAll(this.chapterLink || 'a[href]')) {
+      const sel = String(this.chapterLink || 'a[href]').replace(/\{id\}/g, String(detailId || ''));
+      for (const a of doc.querySelectorAll(sel)) {
         const href = a.getAttribute('href') || '';
         if (!href || href.startsWith('javascript') || href === '#' || href.startsWith('mailto')) continue;
         const full = this.abs(href);
@@ -492,13 +501,11 @@ Park.register(
         const first = this.cards(doc, 1)[0];
         cover = first ? first.cover : '';
       }
-      if (cover) {
-        const probe = await this.http.head
-          ? await this.http.head(cover, {headers: this.imageHeaders || {}}).catch(() => null)
-          : null;
-        if (probe && probe.status >= 400) cover = '';
+      const chapters = this.chaptersOf(doc, url, id);
+      if (!chapters.length) {
+        const synth = this.syntheticChapter(id);
+        if (synth) chapters.push(synth);
       }
-      const chapters = this.chaptersOf(doc, url);
       const related = this.cards(doc, 12).filter((x) => x.id !== id).slice(0, 10);
       const descEl =
         doc.querySelector("meta[property='og:description']") ||
