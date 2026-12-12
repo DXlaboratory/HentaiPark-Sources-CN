@@ -77,7 +77,7 @@ Park.register(Object.assign({}, CFG, {
     const url = this.BASE + '/manga/page/' + page + '/' + (query || '');
     const {doc} = await this.page(url);
     const items = this.cards(doc);
-    return {items, page, hasNext: items.length > 0};
+    return {items, page, hasNext: items.length >= 8};
   },
 
   async feed(key, req) {
@@ -93,7 +93,7 @@ Park.register(Object.assign({}, CFG, {
     const url = this.BASE + (page > 1 ? '/page/' + page + '/' : '/') + '?s=' + encodeURIComponent(keyword) + '&post_type=wp-manga';
     const {doc} = await this.page(url);
     const items = this.cards(doc);
-    return {items, page, hasNext: items.length > 0};
+    return {items, page, hasNext: items.length >= 8};
   },
 
   async detail(value) {

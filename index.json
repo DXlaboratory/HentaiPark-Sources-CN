@@ -912,7 +912,7 @@
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "manhuapluscom.js",
       "apiVersion": 2,
-      "sha256": "3d591b680efc2819331d7f9ddaf17eb3c2bc245ae6be1ad9148e39eb88893dfa"
+      "sha256": "efa1e432733c281d9b975d133b4ca0673d9f18246ff01654783425021cd07af6"
     },
     {
       "key": "manhuausinfo",
@@ -1008,7 +1008,7 @@
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "manhwazcom.js",
       "apiVersion": 2,
-      "sha256": "8942362690c137489acd83e4e3836036ba6c62eb966850aa8ae86781cb39a693"
+      "sha256": "aa2daa30d3a9f33f866757c0560e3d6704d62397f6dc0b1cebdfce5e93840264"
     },
     {
       "key": "merlinmangacom",
