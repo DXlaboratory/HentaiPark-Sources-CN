@@ -25,13 +25,13 @@ Park.register({
     {key: 'mosaic', label: '破坏马赛克'},
     {key: 'animation', label: 'H动画'},
   ],
-  linkPatterns: ['18av\\.mm-cg\\.com/zh/([a-z]+_content)/(\\d{1,9})/([A-Za-z0-9_-]{1,40})\\.html'],
-  idPattern: '^[a-z]+_content/\\d{1,9}/[A-Za-z0-9_-]{1,40}$',
+  linkPatterns: ['18av\\.mm-cg\\.com/zh/([a-z-]+_content)/(\\d{1,9})/([A-Za-z0-9_-]{1,40})\\.html'],
+  idPattern: '^[a-z-]+_content/\\d{1,9}/[A-Za-z0-9_-]{1,40}$',
   BASE: 'https://18av.mm-cg.com',
 
   idValue(value) {
     const id = String(value).trim().replace(/^\/+/, '').replace(/\.html$/, '');
-    if (!/^[a-z]+_content\/\d{1,9}\/[A-Za-z0-9_-]{1,40}$/.test(id)) throw Park.error('NOT_FOUND', '影片编号无效');
+    if (!/^[a-z-]+_content\/\d{1,9}\/[A-Za-z0-9_-]{1,40}$/.test(id)) throw Park.error('NOT_FOUND', '影片编号无效');
     return id;
   },
   siteUrl(value) { return Park.url.site(this, value); },
@@ -63,7 +63,7 @@ Park.register({
     const items = [], seen = new Set();
     for (const a of doc.querySelectorAll('a[href*="_content/"]')) {
       const u = this.siteUrl(a.getAttribute('href'));
-      const m = u && /^\/zh\/([a-z]+_content)\/(\d{1,9})\/([A-Za-z0-9_-]{1,40})\.html$/.exec(u.pathname);
+      const m = u && /^\/zh\/([a-z-]+_content)\/(\d{1,9})\/([A-Za-z0-9_-]{1,40})\.html$/.exec(u.pathname);
       if (!m || seen.has(m[2])) continue;
       if (wantType && m[1] !== wantType) continue;
       const img = a.querySelector('img');

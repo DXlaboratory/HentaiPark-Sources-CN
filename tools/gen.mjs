@@ -13,6 +13,7 @@ const limit = Number(arg('limit') || 0);
 const families = {
   kvs: {tpl: 'kvs.js'},
   madara: {tpl: 'madara.js'},
+  wp: {tpl: 'wp.js'},
 };
 
 // 从页面里推断「卡片路径前缀」：出现次数最多的 /prefix/<数字>/ 形式。
