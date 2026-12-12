@@ -7,8 +7,7 @@ const CFG = {
   "homepage": "https://gayxnow.com",
   "description": "综合成人视频，支持最新、热门与搜索",
   "domains": [
-    "gayxnow.com",
-    "cdn.tsyndicate.com"
+    "gayxnow.com"
   ],
   "BASE": "https://gayxnow.com",
   "imageHeaders": {

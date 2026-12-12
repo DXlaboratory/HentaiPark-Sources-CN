@@ -60,7 +60,7 @@
       "description": "综合成人视频，支持最新、热门与搜索",
       "file": "allsexxxx.js",
       "apiVersion": 2,
-      "sha256": "f31e646613c1e74e9c23ac5ac4babc46845abe7aa858a0b28732b1c84950a4e5"
+      "sha256": "2349dff7c455b43dc9f51a83bf7e7e39834d21358766779979bf214ae33675d4"
     },
     {
       "key": "arabmanhwacom",
@@ -97,6 +97,30 @@
       "file": "bluelockmangacom.js",
       "apiVersion": 2,
       "sha256": "c4777097be831127002db0ef9994a91eba88228fa09528ed8c192a226c479c7c"
+    },
+    {
+      "key": "buddyporncom",
+      "name": "Free Gay Porn Videos",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "buddyporncom.js",
+      "apiVersion": 2,
+      "sha256": "4f678b5abef19971bce9865ff8c3134933d0e0b199e2fe6ae10836452632b98c"
+    },
+    {
+      "key": "cartoonpornpro",
+      "name": "Cartoon Porn XXX Videos • Free Hentai Porn Tube",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "cartoonpornpro.js",
+      "apiVersion": 2,
+      "sha256": "604c40672b19206ba407108ed5634a1765a6689217b40d36dfb58bc96a102a5b"
     },
     {
       "key": "cucumbermangacom",
@@ -171,16 +195,16 @@
       "sha256": "2fefa9fdfaa3aaf0d090c1bbbdc0f657bdbbf16ca35acf56ec0f3a03dc6d3530"
     },
     {
-      "key": "fumanhuacom",
-      "name": "腐漫画 (BL)",
+      "key": "gay4camcom",
+      "name": "Real Free Gay Webcam Videos - Gay4Cam",
       "version": "0.1.0",
       "minAppVersion": "0.15.6",
-      "type": "comic",
-      "category": "doujin",
-      "description": "腐漫画 (BL) 中文漫画（HTML 解析 + 章节图直链）",
-      "file": "fumanhuacom.js",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "gay4camcom.js",
       "apiVersion": 2,
-      "sha256": "5c69476aa925a4047494ca2a2e2bd390574ec068e3fb477b00becdad4481b1bf"
+      "sha256": "d68b72321377882901192485f6611a33b040353e872de44ab500512b102909b2"
     },
     {
       "key": "gayhubcom",
@@ -195,6 +219,18 @@
       "sha256": "1a5bc6f2eaa7bd5c1e0714b67bfdcdf6d0f78de8d5421bb3bf4e4b222a666aa4"
     },
     {
+      "key": "gayhubporn",
+      "name": "Gay Porn Tube",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "gayhubporn.js",
+      "apiVersion": 2,
+      "sha256": "03d83e468025f96c76a07fa1f9ff033d32d696971b401241775e176f694cdbad"
+    },
+    {
       "key": "gayxnowcom",
       "name": "Free Gay Porn: HD XXX Videos",
       "version": "0.1.0",
@@ -204,7 +240,7 @@
       "description": "综合成人视频，支持最新、热门与搜索",
       "file": "gayxnowcom.js",
       "apiVersion": 2,
-      "sha256": "56770bebece44cf9fae1887aaca7d8879b320e269ffb9cfb30785d8f08de6998"
+      "sha256": "d9b2e62f588de5dbd204b8fadf93fbcb5b8207a3f7ce2a9292e89147dbe0d6b9"
     },
     {
       "key": "gdscanscom",
@@ -795,6 +831,18 @@
       "sha256": "b6b442e20723848a7771fbbc67cc2ebe0825b3020056b79e0e0b58e4c04529e3"
     },
     {
+      "key": "porntncom",
+      "name": "Porntn",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "porntncom.js",
+      "apiVersion": 2,
+      "sha256": "45cdb40e6a4caaca257338d5a9688bec5339294ddf18c684005679ea0deeea9c"
+    },
+    {
       "key": "rubycomicsnet",
       "name": "Ruby Comics",
       "version": "0.1.0",
@@ -828,7 +876,7 @@
       "description": "综合成人视频，支持最新、热门与搜索",
       "file": "shooshtimecom.js",
       "apiVersion": 2,
-      "sha256": "1042e7df16214ae02bc99846431291b57eaa5be9efb6be7489fd80cb4a5629f7"
+      "sha256": "4a999277ee1254cece473ab81cbe59420fb70a2d318041b19b31cc1ac46638fb"
     },
     {
       "key": "stepsonporncom",
@@ -853,6 +901,18 @@
       "file": "tentaclesblnet.js",
       "apiVersion": 2,
       "sha256": "bd08b6851d44a881d8a7d0d5ff29508a6c51329c8e679f5073f9186c1e67f043"
+    },
+    {
+      "key": "thothubvip",
+      "name": "Best Onlyfans Leaks | Celebrity Nudes | Many More - Thothub",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "thothubvip.js",
+      "apiVersion": 2,
+      "sha256": "ca50993073e65fb4419027fc28ff524c5bea1c5ee10fe63b4e255fe286f5e3a6"
     },
     {
       "key": "trmangaokucom",
@@ -900,7 +960,7 @@
       "description": "综合成人视频，支持最新、热门与搜索",
       "file": "videosxgayscom.js",
       "apiVersion": 2,
-      "sha256": "8785a5322bd3af2ca9fa273039d53e22ab0b3dfbe7404b870d7afe537512abac"
+      "sha256": "d055c6f2856e6714e28d150f349b89cd8a22342b1e85053ecc72d85779c703bf"
     },
     {
       "key": "viralxxxporncom",
@@ -939,6 +999,18 @@
       "sha256": "f3306b0821dd063ec5eafecb7c4b752a4b434e4f1cc49e25cc7059d23269dc7d"
     },
     {
+      "key": "wwwerometv",
+      "name": "Home - Free Porn Videos & Albums EroMe",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "wwwerometv.js",
+      "apiVersion": 2,
+      "sha256": "fc48747ef56573f03162e5b37646995b451dab13939e3d9f8031ded6f11c9b58"
+    },
+    {
       "key": "wwwtabooporntv",
       "name": "Taboo Porn Tube | Free Taboo Tube Porn Videos",
       "version": "0.1.0",
@@ -948,7 +1020,19 @@
       "description": "综合成人视频，支持最新、热门与搜索",
       "file": "wwwtabooporntv.js",
       "apiVersion": 2,
-      "sha256": "b5df9db042cb79f0705ed7cf882da2cab0d38fe45ba560d0199c0b3949ad5c05"
+      "sha256": "c23ba8db14fe093c5fe63decefe9d521ff281455aa4e5c1227eff5d03a562bd6"
+    },
+    {
+      "key": "wwwxtvporncom",
+      "name": "XTV PORN - Free Porn Videos",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "wwwxtvporncom.js",
+      "apiVersion": 2,
+      "sha256": "41ddf8ebb9545515f706db48cd185a855ec4ef24257c8b3ee713f425c3b88ff0"
     },
     {
       "key": "xpeecom",
@@ -984,7 +1068,7 @@
       "description": "综合成人视频，支持最新、热门与搜索",
       "file": "zbporn.js",
       "apiVersion": 2,
-      "sha256": "17875d1f0d389e58a1a39bf27a56893d0f819cf2c4f695231d27ddcb6aa31c70"
+      "sha256": "25f5b8ef0789096f9eaaa57e8b627928eecf05a62e7321743c319b5195d4ce8b"
     },
     {
       "key": "zbporntv",
@@ -996,7 +1080,7 @@
       "description": "综合成人视频，支持最新、热门与搜索",
       "file": "zbporntv.js",
       "apiVersion": 2,
-      "sha256": "707eb1af8cc2152242aae59729508738132a09ae266b634f4a435aae8165e694"
+      "sha256": "37ffd9fa89e534cc56327505226de71cdbe3ed2372633e167bf75f4f4e1a5875"
     }
   ]
 }

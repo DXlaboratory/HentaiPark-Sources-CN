@@ -8,7 +8,8 @@ const CFG = {
   "description": "综合成人视频，支持最新、热门与搜索",
   "domains": [
     "videosxgays.com",
-    "cdn.tsyndicate.com"
+    "cdn.tsyndicate.com",
+    "crittereasilyhangover.com"
   ],
   "BASE": "https://videosxgays.com",
   "imageHeaders": {

@@ -133,6 +133,14 @@ for (const file of files) {
       linkPatterns: [hostEsc + '/(?:manga|comic|manhua|series)/([^/?#]+)'],
       idPattern: '^[A-Za-z0-9_\\-%.]{1,200}$',
     };
+    if (fam === 'kvs') {
+      if (site.cardPath) det.cardPath = site.cardPath;
+      det.cardPath = det.cardPath || '/video/';
+      const pre = String(det.cardPath).replace(/\/+$/, '');
+      cfg.pathLatest = det.listPath || cfg.pathLatest;
+      cfg.linkPatterns = [hostEsc + pre + '/(\\d{1,9})/([^/?#]+)'];
+      cfg.cardPath = det.cardPath.endsWith('/') ? det.cardPath : det.cardPath + '/';
+    }
     const tpl = fs.readFileSync(path.join(ROOT, 'templates', f.tpl), 'utf8');
     fs.writeFileSync(path.join(ROOT, site.key + '.js'), '(function () {\nconst CFG = ' + JSON.stringify(cfg, null, 2) + ';\n' + tpl + '\n})();\n');
     seen.add(site.key);
