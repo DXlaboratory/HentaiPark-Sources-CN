@@ -16,7 +16,7 @@ const stamp = '__ext_audit.js';
 
 async function head(url, headers = {}) {
   const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 20000);
+  const timer = setTimeout(() => ctl.abort(), 30000);
   try {
     const res = await fetch(url, {method: 'GET', headers: {'user-agent': UA, range: 'bytes=0-2047', ...headers}, signal: ctl.signal, redirect: 'follow'});
     const type = res.headers.get('content-type') || '';
@@ -95,7 +95,11 @@ let cursor = 0;
 async function worker() {
   while (cursor < targets.length) {
     const key = targets[cursor++];
-    try { results.push(await audit(key)); }
+    try {
+      let r = await audit(key);
+      if (!r.ok) { await new Promise(s => setTimeout(s, 1500)); r = await audit(key); }
+      results.push(r);
+    }
     catch (err) { results.push({key, ok: false, stage: 'crash', why: String(err.message || err)}); }
     const done = results.length;
     if (done % 10 === 0) console.error(`  …${done}/${targets.length}`);
