@@ -1,21 +1,21 @@
 (function () {
 const CFG = {
-  "key": "teenager365to",
-  "name": "Teenager365 (+18)",
+  "key": "hollywoodwhorescom",
+  "name": "HollywoodWhores",
   "language": "en",
   "color": "#1E88E5",
-  "homepage": "https://teenager365.to",
+  "homepage": "https://hollywoodwhores.com",
   "description": "综合成人视频，支持最新、热门与搜索",
   "domains": [
-    "teenager365.to"
+    "hollywoodwhores.com"
   ],
-  "BASE": "https://teenager365.to",
+  "BASE": "https://hollywoodwhores.com",
   "imageHeaders": {
-    "Referer": "https://teenager365.to/"
+    "Referer": "https://hollywoodwhores.com/"
   },
   "media": {
     "mode": "native",
-    "origin": "https://teenager365.to",
+    "origin": "https://hollywoodwhores.com",
     "scope": "session"
   },
   "cardPath": "/video/",
@@ -25,7 +25,7 @@ const CFG = {
   "searchMode": "path",
   "trailing": false,
   "linkPatterns": [
-    "teenager365\\.to/video/(\\d{1,9})/([^/?#]+)"
+    "hollywoodwhores\\.com/video/(\\d{1,9})/([^/?#]+)"
   ],
   "idPattern": "^\\d{1,9}/[A-Za-z0-9_-]{1,240}$"
 };

@@ -3,6 +3,18 @@
   "apiVersion": 2,
   "sources": [
     {
+      "key": "beachvoyeurclipscom",
+      "name": "Beach Swinger Sex, Topless Teens, Nudist Matures at Beach Vo",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "beachvoyeurclipscom.js",
+      "apiVersion": 2,
+      "sha256": "81f68eadb2280239bd584c51b849aff641184e8c163d1e3807ea3a904dc409b1"
+    },
+    {
       "key": "eighteen_av",
       "name": "18AV",
       "version": "0.1.0",
@@ -15,6 +27,30 @@
       "sha256": "3519e06c9f018816827b342bcf26a307a3c861b533b2c286121a1c73d4525154"
     },
     {
+      "key": "fapleakcom",
+      "name": "FAP LEAK",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "fapleakcom.js",
+      "apiVersion": 2,
+      "sha256": "2fefa9fdfaa3aaf0d090c1bbbdc0f657bdbbf16ca35acf56ec0f3a03dc6d3530"
+    },
+    {
+      "key": "gayhubcom",
+      "name": "GayHub.com",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "gayhubcom.js",
+      "apiVersion": 2,
+      "sha256": "1a5bc6f2eaa7bd5c1e0714b67bfdcdf6d0f78de8d5421bb3bf4e4b222a666aa4"
+    },
+    {
       "key": "gayxnowcom",
       "name": "Free Gay Porn: HD XXX Videos",
       "version": "0.1.0",
@@ -25,6 +61,18 @@
       "file": "gayxnowcom.js",
       "apiVersion": 2,
       "sha256": "b1408bf4e307f9c36e3f30822b5fb8449880d0e30b8d96316f68e739114dc52e"
+    },
+    {
+      "key": "hollywoodwhorescom",
+      "name": "HollywoodWhores",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "hollywoodwhorescom.js",
+      "apiVersion": 2,
+      "sha256": "026a3a69aef3bc3f88e6803ff288c498c149877993d44b18a7d7eacebaa5f4eb"
     },
     {
       "key": "justporncom",
@@ -51,16 +99,52 @@
       "sha256": "17a1fda8725740875ed7b40d6b7ceda9c226fec902b1b5ce3bf9483cd9e77d0d"
     },
     {
-      "key": "teenager365to",
-      "name": "Teenager365 (+18)",
+      "key": "pornddcom",
+      "name": "Porndd",
       "version": "0.1.0",
       "minAppVersion": "0.15.6",
       "type": "video",
       "category": "adult",
       "description": "综合成人视频，支持最新、热门与搜索",
-      "file": "teenager365to.js",
+      "file": "pornddcom.js",
       "apiVersion": 2,
-      "sha256": "f25dbf8f6032fe9ad254df734a7ac0e8f820a5e532a15af467a11275b8879ee4"
+      "sha256": "b6b442e20723848a7771fbbc67cc2ebe0825b3020056b79e0e0b58e4c04529e3"
+    },
+    {
+      "key": "porno24to",
+      "name": "Porno24",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "porno24to.js",
+      "apiVersion": 2,
+      "sha256": "743b09dfd4ed0bef69d813851cecf64d74a326e8b0a1f05903810f836cbf5ab0"
+    },
+    {
+      "key": "sheeshfanscom",
+      "name": "Free Porn & Onlyfans Nude Videos",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "sheeshfanscom.js",
+      "apiVersion": 2,
+      "sha256": "538c3fd13619c6f7dbb4f897a90194311d6184032833388b779e3aa29f3e03e1"
+    },
+    {
+      "key": "stepsonporncom",
+      "name": "StepSon & StepMom Free Porn Videos",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "stepsonporncom.js",
+      "apiVersion": 2,
+      "sha256": "10627305ff93aaea98bfcf6ab283e98c12af29158c89adbb46ebadc3e5997d1e"
     },
     {
       "key": "videosxgayscom",
@@ -72,7 +156,7 @@
       "description": "综合成人视频，支持最新、热门与搜索",
       "file": "videosxgayscom.js",
       "apiVersion": 2,
-      "sha256": "5bec07eaaeb8787da7d4d52e754c262b53db2dd687cab335e9e8b9e49595ebef"
+      "sha256": "d055c6f2856e6714e28d150f349b89cd8a22342b1e85053ecc72d85779c703bf"
     },
     {
       "key": "viralxxxporncom",
@@ -97,6 +181,18 @@
       "file": "watchpornto.js",
       "apiVersion": 2,
       "sha256": "b823b75b33ae906a55fa9c82db32c8f2f6010ba9a4efdcdfe19bfc687409a41b"
+    },
+    {
+      "key": "xpeecom",
+      "name": "Welcome to xpee. Scat videos, Panty poop,girls pooping and p",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "xpeecom.js",
+      "apiVersion": 2,
+      "sha256": "c0ee33ee4e3a753f07686707657d594664d343be4dcdf8aa2c2127009593a8c5"
     },
     {
       "key": "yesvidscom",
