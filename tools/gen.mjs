@@ -29,6 +29,52 @@ function detectCardPath(html) {
   return n >= 5 ? best : '';
 }
 const LIST_CANDIDATES = ['/latest-updates/', '/new-videos/', '/new/', '/latest/', '/most-recent/', '/videos/', '/recent/', '/fresh/', '/latest-updates/1/', '/new/1/'];
+
+// 作品详情路径不一定是 /manga/：/serie/、/oeuvre/、/comic/ 都见过。取两段式链接里出现最多的首段。
+const ITEM_SKIP = /^(?:page|tag|tags|genre|genres|category|cat|categoria|genero|the-loai|author|artist|artists|search|user|users|feed|comment|comments|ajax|api|wp-json|wp-admin|wp-content|wp-includes|login|register|lost-password|chapters|chapter|latest|new|popular|adult|language|languages|images|image|assets|static|baca|collections|collection|manga-genre|manga-tag|manga-author|manga-artist|manga-status|manhwa-genre|manhua-genre|comic-genre|comic-author|book-genre|publication-genre|webtoon-genre|tag-manhwa|manhua-tag|raw-manga|manga-raw)$/i;
+const ITEM_TAXON = /(?:^|-)(?:genre|genres|tags?|author|artist|status|language|categor(?:y|ia)|cat)$/i;
+// 列表页本身不一定挂在作品前缀下：/manga/page/1/ 可能 404，而 / 或 /page/N/ 才是真列表。
+function listingBase(url) {
+  const p = String(url || '').replace(/^[a-z]+:\/\/[^/]+/i, '').replace(/\?.*$/, '').replace(/page\/\d+\/?(?=$)/i, '');
+  const s = '/' + p.split('/').filter(Boolean).join('/');
+  return s === '/' ? '/' : s.replace(/\/+$/, '') + '/';
+}
+function itemPrefix(html, base) {
+  const tally = new Map();
+  let host = '';
+  try { host = new URL(base).hostname; } catch (_) {}
+  for (const m of html.matchAll(/href="([^"]+)"/g)) {
+    let u;
+    try { u = new URL(m[1].startsWith('//') ? 'https:' + m[1] : m[1], base); } catch (_) { continue; }
+    if (u.protocol !== 'https:' && u.protocol !== 'http:') continue;
+    if (host && u.hostname !== host) continue;
+    const segs = u.pathname.replace(/^\/+|\/+$/g, '').split('/');
+    if (segs.length !== 2 || !segs[1] || segs[1].length > 200) continue;
+    if (ITEM_SKIP.test(segs[0]) || ITEM_TAXON.test(segs[0])) continue;
+    tally.set(segs[0], (tally.get(segs[0]) || 0) + 1);
+  }
+  if ((tally.get('manga') || 0) >= 8) return {prefix: 'manga', count: tally.get('manga')};
+  let best = '', n = 0;
+  for (const [k, v] of tally) if (v > n) { best = k; n = v; }
+  return {prefix: best, count: n};
+}
+
+const MADARA_PROBES = ['/manga/page/1/?m_orderby=latest', '/manga/page/1/', '/page/2/', '/?page=2', '/'];
+async function detectMadara(host, site) {
+  const probes = [site.listPath, ...MADARA_PROBES.map(x => host + x)].filter(Boolean);
+  let last = {status: 0, cards: 0};
+  for (const p of probes) {
+    const r = await get(p);
+    if (r.status !== 200) { last = {status: r.status, cards: 0}; continue; }
+    if (/Just a moment|cf-chl|Access Restricted|Enable JavaScript and cookies/.test(r.body)) return {error: 'challenge'};
+    // 老口径（只认 /manga/）与新口径（自动识别作品前缀）取并集，避免漏掉已通过的站。
+    const legacy = [...r.body.matchAll(/href="[^"]*\/manga\/[^"/]+\/?"/g)].length;
+    const {prefix, count} = itemPrefix(r.body, r.url || p);
+    if (legacy >= 8 || count >= 8) return {cardPath: '/' + (prefix || 'manga') + '/', cards: Math.max(legacy, count), html: r.body, url: r.url || p};
+    last = {status: r.status, cards: Math.max(legacy, count)};
+  }
+  return {error: 'madara ' + last.status + '/' + last.cards};
+}
 async function detectKvs(host, site) {
   const home = await get(host + '/');
   if (home.status !== 200) return {error: 'home ' + home.status};
@@ -91,10 +137,7 @@ for (const file of files) {
     if (fam === 'kvs') {
       det = await detectKvs(host, site);
     } else {
-      const probeUrl = site.listPath || (host + '/manga/page/1/?m_orderby=latest');
-      const r = await get(probeUrl);
-      const cards = r.status === 200 ? [...r.body.matchAll(/href="[^"]*\/manga\/[^"/]+\/?"/g)].length : 0;
-      det = r.status === 200 && cards >= 8 ? {cardPath: '/manga/', listPath: site.listPath || '/manga/page/', cards, html: r.body, url: r.url} : {error: 'madara ' + r.status + '/' + cards};
+      det = await detectMadara(host, site);
     }
     if (det.error) { report.push({key: site.key, fam, ok: false, why: det.error}); continue; }
     if (/Just a moment|cf-chl|Access Restricted|Enable JavaScript and cookies/.test(det.html)) { report.push({key: site.key, fam, ok: false, why: 'challenge'}); continue; }
@@ -128,9 +171,10 @@ for (const file of files) {
       idPattern: '^\\d{1,9}/[A-Za-z0-9_-]{1,240}$',
     } : {
       ...base,
-      mangaPath: '/manga/',
+      mangaPath: listingBase(det.url) || '/manga/',
+      itemPath: det.cardPath || '/manga/',
       pathRe: '',
-      linkPatterns: [hostEsc + '/(?:manga|comic|manhua|series)/([^/?#]+)'],
+      linkPatterns: [hostEsc + '/(?:manga|comic|manhua|series|serie|oeuvre)/([^/?#]+)'],
       idPattern: '^[A-Za-z0-9_\\-%.]{1,200}$',
     };
     const tpl = fs.readFileSync(path.join(ROOT, 'templates', f.tpl), 'utf8');

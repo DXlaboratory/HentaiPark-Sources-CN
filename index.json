@@ -29,14 +29,26 @@
     {
       "key": "3asqonline",
       "name": "مانجا العاشق",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "3asqonline.js",
       "apiVersion": 2,
-      "sha256": "dfba2da1c364f99a213c32b5c96e475fff0f75f4b130eb32f1fcfa1884ff2b82"
+      "sha256": "54cacd75503e975e295aaac90ff1ea43bb92dda1a020182dd88faeaef46fa720"
+    },
+    {
+      "key": "3dhentaixxx",
+      "name": "3D Hentai",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "3dhentaixxx.js",
+      "apiVersion": 2,
+      "sha256": "b93277afe8b36211cb8a51f788dbd68cb313f1ef0fa06880a88a5df3f005ecec"
     },
     {
       "key": "allporncomicio",
@@ -65,26 +77,26 @@
     {
       "key": "anikigacom",
       "name": "Anikiga - MANGA, ANİME, HABER, BLOG",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "anikigacom.js",
       "apiVersion": 2,
-      "sha256": "f85d1e6ec53a36f2af9b98454b4e5d00a21e4422e23df3589ba756716db5c571"
+      "sha256": "da763799b8e0d1ecffcf0b7b8b791c0caefa38e06a9e6aab7152158ce626be7e"
     },
     {
       "key": "apollcomicses",
       "name": "Apoll comics",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "apollcomicses.js",
       "apiVersion": 2,
-      "sha256": "629ce88d7c4d8d1637f35fa08344feb36d98a113085831987926b99a8f94281c"
+      "sha256": "c4f6453b8082ce01b09e1c37c3765fb549ed5370ce27ebc87c8acd044af3e67c"
     },
     {
       "key": "arabmanhwacom",
@@ -99,6 +111,90 @@
       "sha256": "c16ff6109ac114afc9ee63f8f8951f97186a589737595fe8950c97c96e9add55"
     },
     {
+      "key": "archiviumbarcom",
+      "name": "BarManga",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "archiviumbarcom.js",
+      "apiVersion": 2,
+      "sha256": "02aeb38df6f8890fd0bd1750296b576befc01d9f282de15aa6cf4c9235710d9a"
+    },
+    {
+      "key": "arenascansorg",
+      "name": "Arena Scans",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "arenascansorg.js",
+      "apiVersion": 2,
+      "sha256": "558122686c55f23016ae0e769a8bdb455eac16eb0a4a0bf8bade6dab559cce58"
+    },
+    {
+      "key": "arthurscanxyz",
+      "name": "Arthur Scan",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "arthurscanxyz.js",
+      "apiVersion": 2,
+      "sha256": "873e9ae86bf440302d06f5d05c0ea79f5f36037e0ba03d0d6da91d8bb005d493"
+    },
+    {
+      "key": "asianhobbyistcom",
+      "name": "Asian Hobbyist A Window To Asian Content",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "asianhobbyistcom.js",
+      "apiVersion": 2,
+      "sha256": "c92c97b0aec278eceb053bce23aff1b4611c6022a177b938d60253e67f8975f2"
+    },
+    {
+      "key": "astralmangafr",
+      "name": "Astral Manga",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "astralmangafr.js",
+      "apiVersion": 2,
+      "sha256": "4a0840cc148b04d6046036f22238c0a76201f5415d6c6f9929339a86f7997c2d"
+    },
+    {
+      "key": "asuratoonsinfo",
+      "name": "Asuratoons",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "asuratoonsinfo.js",
+      "apiVersion": 2,
+      "sha256": "3534fd5736e9ecf5e5eb79938851fa679e2e7eab4f6e8c3b1fa26e6baee943e1"
+    },
+    {
+      "key": "athreascanscom",
+      "name": "Athrea Scans",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "athreascanscom.js",
+      "apiVersion": 2,
+      "sha256": "92b292519abe6ecd5327539459aba535f3041257bef195b7da7a5999f330edfb"
+    },
+    {
       "key": "avbebecn",
       "name": "avbebe 里番",
       "version": "0.1.0",
@@ -109,6 +205,18 @@
       "file": "avbebecn.js",
       "apiVersion": 2,
       "sha256": "3ff1413ac23b79abe5e2c72664e85df5828b689f817a33db8de6428c4200524d"
+    },
+    {
+      "key": "baozimhorg",
+      "name": "首頁-包子漫畫",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "baozimhorg.js",
+      "apiVersion": 2,
+      "sha256": "8de31af6d2b9098229c34ba65e497131da208197c0a42e317a021e543a02cb19"
     },
     {
       "key": "beachvoyeurclipscom",
@@ -125,14 +233,14 @@
     {
       "key": "beyondtheataraxiacom",
       "name": "Beyond The Ataraxia",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "beyondtheataraxiacom.js",
       "apiVersion": 2,
-      "sha256": "ed42f5ad77973680ddf8b5038fe489cfaf0f3044a1aac712526f4749fa724c5c"
+      "sha256": "a656a24575891a592d18b1321c8d88565a9060e2abc8b1346905e0159fbfb6e5"
     },
     {
       "key": "bluelockmangacom",
@@ -161,14 +269,14 @@
     {
       "key": "bunmangacom",
       "name": "Bun Manga",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "bunmangacom.js",
       "apiVersion": 2,
-      "sha256": "019e172053cdae50ac6d852dfad3011174c6e2bfad00299cfd2c6b546d40c9c6"
+      "sha256": "0733109c1b8dd8199eaeed51d61962e11e77344e5ee81de03952e482c571ea8e"
     },
     {
       "key": "cartoonpornpro",
@@ -181,6 +289,42 @@
       "file": "cartoonpornpro.js",
       "apiVersion": 2,
       "sha256": "604c40672b19206ba407108ed5634a1765a6689217b40d36dfb58bc96a102a5b"
+    },
+    {
+      "key": "cartoonpornto",
+      "name": "Cartoon Porn Comics – Free Rule 34, Hentai Parody Comics Onl",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "cartoonpornto.js",
+      "apiVersion": 2,
+      "sha256": "2ad4342ac8d34667d5d084692800a37758318d2a9ea03acc907f0a2a3c79bd9f"
+    },
+    {
+      "key": "cocomicco",
+      "name": "Cocomic",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "cocomicco.js",
+      "apiVersion": 2,
+      "sha256": "af2c252c7301f3d6da21c8a346af25dfb72208865381fe9c35d16cc4713f3dd2"
+    },
+    {
+      "key": "comicunet",
+      "name": "Comicu",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "comicunet.js",
+      "apiVersion": 2,
+      "sha256": "cd7b6b814b3c6a8b335055f09e0faa13b93488aadf29dd2ca2ac478dee7010f3"
     },
     {
       "key": "cucumbermangacom",
@@ -197,14 +341,14 @@
     {
       "key": "danmeinovelcom",
       "name": "Danmei Novels",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "danmeinovelcom.js",
       "apiVersion": 2,
-      "sha256": "5f31ce0867b6219f0200744583f81e7d4587894e27fd59a02cac2dd4f002d7d2"
+      "sha256": "e8b243243df4416a3633cb5f31551ef6352af8cd401d296d24c2f0010bae364d"
     },
     {
       "key": "dm5com",
@@ -231,40 +375,64 @@
       "sha256": "de9024f2cc12578ab71523fbf9423463dd8769b3bc139c8e52e8cf3ec3f5be6b"
     },
     {
+      "key": "dojingnet",
+      "name": "Dojing - Komik Hentai Manga Xxx Indo Terbaru",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "dojingnet.js",
+      "apiVersion": 2,
+      "sha256": "a5bb07740961315c0882d36df32c8a155706870930095c2173c5d615cb250a9e"
+    },
+    {
       "key": "dokimoricom",
       "name": "DokiMori | อ่านการ์ตูน อ่านการ์ตูนออนไลน์ อ่านมังงะ มังงะออนไลน์",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "dokimoricom.js",
       "apiVersion": 2,
-      "sha256": "18ecf82c4180035c2d4b278d0d65acc3007209bd4180151e6a787881dc86ab87"
+      "sha256": "257a954e01ee60f88ac2bee3148e457b13f9cfb9860d3fc76e0a7c00bb608ea7"
     },
     {
       "key": "doodmangacom",
       "name": "Doodmanga มังงะแปลไทย มังฮวา แปลไทย manhwathai mangathai มังงะเกิดใหม่",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "doodmangacom.js",
       "apiVersion": 2,
-      "sha256": "072005fa654617f7644406beb18c84199f3752c659cf758af0ebd616fc29c3b0"
+      "sha256": "1a0b3b3606b123a33e8a2c5514a124f49c31938fd6bafa25138e77c597f980df"
+    },
+    {
+      "key": "dragontranslationorg",
+      "name": "Dragon Translation",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "dragontranslationorg.js",
+      "apiVersion": 2,
+      "sha256": "0ef9eb36e638c89f9acb332a8a0bb15e7686e17f42b243895925c64f379aa201"
     },
     {
       "key": "dumangacom",
       "name": "Du-manga.com",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "dumangacom.js",
       "apiVersion": 2,
-      "sha256": "4df372388a9d8c015b5f6af2728afcf01dbbf97c6b027f3e7fe0d9cce245df3d"
+      "sha256": "d14fd6c7334535302e1693bc5dd54c3a3c063103ccde243d6c69aad5c5cf0a1e"
     },
     {
       "key": "eighteen_av",
@@ -377,14 +545,74 @@
     {
       "key": "ghostooncom",
       "name": "GhosToon",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "ghostooncom.js",
       "apiVersion": 2,
-      "sha256": "4f3bf383fcb09fc7379064e7da0d7138b7de2100be57e28fe91a3c2ebcc5be56"
+      "sha256": "3b81268d213212e26cbbaf1e55f540b7c97f6d0397cadd00c8bdf07b6eb203a4"
+    },
+    {
+      "key": "golgebahcesicom",
+      "name": "Gölge Bahçesi",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "golgebahcesicom.js",
+      "apiVersion": 2,
+      "sha256": "846652c4ff85fd8ae3bf99819d469e17c366620f1d4491816c7c38ce39a41e25"
+    },
+    {
+      "key": "goodtoon015com",
+      "name": "GoodToon | 무료 웹툰",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "goodtoon015com.js",
+      "apiVersion": 2,
+      "sha256": "166a2407c711677172b871f7a6cd7c99e643dc36d44d0d62397eb1db527ff91a"
+    },
+    {
+      "key": "gourmetsupremacycom",
+      "name": "Gourmet Scans & Daddies Supremacy",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "gourmetsupremacycom.js",
+      "apiVersion": 2,
+      "sha256": "4808d75905c89d9fa3692dc0770574b0cf1bf6a50e8e95eed5e6fc78eef33feb"
+    },
+    {
+      "key": "grabberzone",
+      "name": "Grabber Zone - Read Sonic Comics Online",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "grabberzone.js",
+      "apiVersion": 2,
+      "sha256": "bcaa5869a45d6606c9dccbe03e20dfa963a1e77905942e680791922c3fb06f69"
+    },
+    {
+      "key": "hanimexxx",
+      "name": "Hanime Hentai Stream Online",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "hanimexxx.js",
+      "apiVersion": 2,
+      "sha256": "d78aefb700647f8209316df272b0633e49af0efd53b759c2e4190550f5f4461f"
     },
     {
       "key": "hdporncomicio",
@@ -411,6 +639,18 @@
       "sha256": "a441fb839fb6c8567ea714d2901d14b4eb439e6d174671f7ed96e50b3f552114"
     },
     {
+      "key": "heavenmangacom",
+      "name": "Léelo Gratis en HeavenManga | Inicio",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "heavenmangacom.js",
+      "apiVersion": 2,
+      "sha256": "2e7ffc3f8c3df5a70d84d5271badf434fa6f07507cf2cee1e498554cba4aa08a"
+    },
+    {
       "key": "hentai1io",
       "name": "Read Webtoon 18+Online : Manga1",
       "version": "0.2.0",
@@ -421,6 +661,90 @@
       "file": "hentai1io.js",
       "apiVersion": 2,
       "sha256": "fe9f0fb49f696e790d9a4a6f6fe5ab9e23c2344cf7dbf72f1c6e0efd7d5231b5"
+    },
+    {
+      "key": "hentai20io",
+      "name": "Hentai20.io",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "hentai20io.js",
+      "apiVersion": 2,
+      "sha256": "f5116995a16d1c24d738a7048e61d69b77d6f4494d3e5be81e0d545306e20c21"
+    },
+    {
+      "key": "hentai20lol",
+      "name": "Hentai20",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "hentai20lol.js",
+      "apiVersion": 2,
+      "sha256": "e68c697feca7086a211a929978eb4c71ecaa03ef79c8a5fd4d97b7c6422cee13"
+    },
+    {
+      "key": "hentaidudexxx",
+      "name": "Hentai Dude",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "hentaidudexxx.js",
+      "apiVersion": 2,
+      "sha256": "ecd542cd6288d1b249e252c963c0e8fa3591e8478e7085746726bbecef239482"
+    },
+    {
+      "key": "hentaihavenclub",
+      "name": "Hentai Haven",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "hentaihavenclub.js",
+      "apiVersion": 2,
+      "sha256": "9e7a6ac24229634693cebbb5ba756b837e7fd1151fc8332c855179fb87a9c12c"
+    },
+    {
+      "key": "hentaihavenicu",
+      "name": "Hentai Haven",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "hentaihavenicu.js",
+      "apiVersion": 2,
+      "sha256": "7647b9591c8e877c0cd35b5d8df97618b5fc7fecd69925426f207b4ec2e8b53d"
+    },
+    {
+      "key": "hentaihavenonline",
+      "name": "Hentai Haven",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "hentaihavenonline.js",
+      "apiVersion": 2,
+      "sha256": "3294e7844f48afb041ee5cf7494ffe92cd236c58897a2952ed5b411ee005540d"
+    },
+    {
+      "key": "hentaihavenvip",
+      "name": "Hentai Haven",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "hentaihavenvip.js",
+      "apiVersion": 2,
+      "sha256": "3b2f6a0a8597e67013ba0bb11cd3c251127a1950434b26e821c2c723eb253ccf"
     },
     {
       "key": "hentaihighcom",
@@ -435,16 +759,28 @@
       "sha256": "2eac5fe9192ac7e94477f6e17aafe64871402fdae95716eb2a15b3a5ba9535e2"
     },
     {
+      "key": "hentaihubxxx",
+      "name": "HentaiHub - Freee Hentai Stream Videos HD",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "hentaihubxxx.js",
+      "apiVersion": 2,
+      "sha256": "85964642f230a8dee4f56954f0978ef468b36a15c2c5d922480e86a5d39b2c48"
+    },
+    {
       "key": "hentailorcom",
       "name": "Full Color Hentai Manga",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "hentailorcom.js",
       "apiVersion": 2,
-      "sha256": "df9a6454ff45667724de848d5154c0a9a9f7bf07211b0eea0f87c4baff98bbd9"
+      "sha256": "3e3ee206c29a7563aaf24a46c4650358b5f4c53dd26c208b78dea04debf4db4d"
     },
     {
       "key": "hentaioriginescom",
@@ -459,52 +795,112 @@
       "sha256": "a8492e3e2aaca8a196986816ced2b8d190d180549e6bb3302e093ceee69f9bb8"
     },
     {
+      "key": "hentaiscanscom",
+      "name": "HentaiScans",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "hentaiscanscom.js",
+      "apiVersion": 2,
+      "sha256": "59f8c3dea815d4e276566155a4000f5a5abb2b4bc65e3a2da06b83b133817f9e"
+    },
+    {
       "key": "hentaiscantradorg",
       "name": "Hentai-Scantrad",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "hentaiscantradorg.js",
       "apiVersion": 2,
-      "sha256": "703d5f83c1b84a2d4a25e796768836bac07b250cbfec570f0221e698fffc7610"
+      "sha256": "a97cca4071b95abfe3925964aed021060d1fefa96c0cd0a948ed8ef01ee04542"
+    },
+    {
+      "key": "hentaistreamio",
+      "name": "Hentai Stream",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "hentaistreamio.js",
+      "apiVersion": 2,
+      "sha256": "116e948819701a85bb6120461bade273c667c3c7b76bbd52a9685c1908b2222d"
+    },
+    {
+      "key": "hentaistreamtv",
+      "name": "hentaistream.tv",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "hentaistreamtv.js",
+      "apiVersion": 2,
+      "sha256": "7ad0aa5a89644aa65380ab6787747fb730161b13189ed2b1836d7c082c7b45d2"
     },
     {
       "key": "hentaitecaonline",
       "name": "Hentai Teca » Mangá Hentai Online em Português Exclusivos!",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "hentaitecaonline.js",
       "apiVersion": 2,
-      "sha256": "a8f35301ea6e46f1c428f27ed472aef587128f2de1461763dc26f6e8344d35b5"
+      "sha256": "b5b08ba618391e5a439bd3a6a2fc1134f07ba28f4d7108d3426fbcf409848965"
+    },
+    {
+      "key": "hentaiwebtooncom",
+      "name": "Read Hentai Webtoon Online - Hentai Webtoon",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "hentaiwebtooncom.js",
+      "apiVersion": 2,
+      "sha256": "c4a371cd6a2f9d34b93b44701220c85958803008f370f1aefe5861fcf94c5950"
     },
     {
       "key": "hentaixcomiccom",
       "name": "HentaiXComic - Hentai Comic - Adult Cartoon - Parody Porn - Adult Comics",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "hentaixcomiccom.js",
       "apiVersion": 2,
-      "sha256": "8782193fd2d8cf1fbba79f13b54de07aa4ee1cb688b4127871d29b211ee44536"
+      "sha256": "ef28e5ccd69ee8148aee7849b7b5efa64fa04d9a7288c7c5a8890fa89d8348db"
     },
     {
       "key": "hentaixyuricom",
       "name": "HentaiXYuri - Yuri Hentai Manga - Lesbian Hentai - Hentai Comic - Adult Comics",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "hentaixyuricom.js",
       "apiVersion": 2,
-      "sha256": "2c1bfd0d86569a0fc21623ac5ad2c252722619206e870810ba2f91aa0253b8af"
+      "sha256": "6984bce4503acccdc23c4b7a0976b63fa1b8ba1eddccec2f8ee1e76ae437f3e9"
+    },
+    {
+      "key": "hentiaxxx",
+      "name": "Hentia Hentai Stream Online",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "hentiaxxx.js",
+      "apiVersion": 2,
+      "sha256": "b8626a275ac705a57020f98d152465c3cb81e497b6bbf43b3a8690bff6597851"
     },
     {
       "key": "hindimanhwacom",
@@ -517,6 +913,30 @@
       "file": "hindimanhwacom.js",
       "apiVersion": 2,
       "sha256": "ee38be5cbf557efc87d031a5b3dab6f7bc62f46ff84ac7dd9d4d9abc042cb258"
+    },
+    {
+      "key": "hivetooncom",
+      "name": "Hive Toon",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "hivetooncom.js",
+      "apiVersion": 2,
+      "sha256": "45195b4356b687ab7ac644255ebebb3923666e53d970198b95364a46a419c82e"
+    },
+    {
+      "key": "hivetoonsorg",
+      "name": "Hive Toon",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "hivetoonsorg.js",
+      "apiVersion": 2,
+      "sha256": "1bc82d4e77df34164c80730ac2b1328feb26fd2933ed2410dcf010ebb6d30dae"
     },
     {
       "key": "hollywoodwhorescom",
@@ -533,14 +953,14 @@
     {
       "key": "inventarioocultocom",
       "name": "INVENTARIO OCULTO",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "inventarioocultocom.js",
       "apiVersion": 2,
-      "sha256": "e7170ea1c0c5d476cdbb294c57bc910af50ecb0df7654cdea7da05c2cacdcf56"
+      "sha256": "a423ac3438992bf819fad036e8ff75be3b4d785c1966a0ca399fefb04bf3b5ac"
     },
     {
       "key": "javmovcom",
@@ -555,16 +975,28 @@
       "sha256": "9928d5474e763b8b71f19dcc7963da7f2e0f97a18e2d163a947e4c5f44e02cda"
     },
     {
+      "key": "jellycomicsonline",
+      "name": "Jelly Comics - Đọc Truyện Hay Mỗi Ngày",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "jellycomicsonline.js",
+      "apiVersion": 2,
+      "sha256": "1d49853dd97a8e04166d85575752019991185366c41a96dbd06e2ffa10fb58ef"
+    },
+    {
       "key": "jiangzaitoonnl",
       "name": "Jiangzaitoon",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "jiangzaitoonnl.js",
       "apiVersion": 2,
-      "sha256": "e4eee0ba8cda0bba646252b1f3d28e345246a840b93742069961558a1ed8d672"
+      "sha256": "63b209181ff36b4975c674e45ec0257597f7234c9afad0bca1e3a312bfa7b792"
     },
     {
       "key": "jojolionmangacom",
@@ -591,6 +1023,66 @@
       "sha256": "da70943813f31b85c9bbe9694a8074921aef1f7aea1751bd97245133201061c1"
     },
     {
+      "key": "kanzenininfo",
+      "name": "kanzenin Komik Doujin Bahasa Indonesia",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "kanzenininfo.js",
+      "apiVersion": 2,
+      "sha256": "4e14e2f3086e66fb3b580be23d66acdc208a16bf26c059fe94bac4b091aee05e"
+    },
+    {
+      "key": "kingofshojocom",
+      "name": "Kingofshojo | The Best Platform For Reading Shoujo And Roman",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "kingofshojocom.js",
+      "apiVersion": 2,
+      "sha256": "a7114f93471b00479160c7b9f2a5f521ad1ee51b031a650595f0ce0d9245c98d"
+    },
+    {
+      "key": "kissmangain",
+      "name": "Kissmanga",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "kissmangain.js",
+      "apiVersion": 2,
+      "sha256": "f788422352995798b5303472d8db399b2b6a96c2056af94da1aed649a87dd6b5"
+    },
+    {
+      "key": "komikmangacom",
+      "name": "Komikmanga · Baca Komik, Masuk Ceritanya",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "komikmangacom.js",
+      "apiVersion": 2,
+      "sha256": "46f793d4210e4c078bdb3196be232c0cfa7e5f6fd03ad26cd568c39e32aef9ab"
+    },
+    {
+      "key": "komikpoicom",
+      "name": "Komikpoi - Situs Baca Komik Manga Manhua Manwha Hentai XXX S",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "komikpoicom.js",
+      "apiVersion": 2,
+      "sha256": "692773c3dc6c835f909500ccd6cf4b260b80fed0c9b006d7518f79af98669730"
+    },
+    {
       "key": "ksgroupscanscom",
       "name": "HOME SITE KS Scans",
       "version": "0.2.0",
@@ -605,14 +1097,14 @@
     {
       "key": "kuroimangacom",
       "name": "Kuroi Manga",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "kuroimangacom.js",
       "apiVersion": 2,
-      "sha256": "ad76a8b86be3347aac7cac8797b5dce34818a42d8f99067c230f358f04b8d048"
+      "sha256": "bd2d2f7fed49dd7f08e134b60ec1fa0d150ae9f02529b292bf7a1f6cefc6139f"
     },
     {
       "key": "kuroimangasite",
@@ -629,14 +1121,26 @@
     {
       "key": "leitorkamisamacombr",
       "name": "Kami Sama Explorer - Leitor de Mangás",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "leitorkamisamacombr.js",
       "apiVersion": 2,
-      "sha256": "88e288bb9bec2448b2e333d1f163edfc8d0e07bfe295e32631a0456027300d08"
+      "sha256": "2f9bea7d9ba27f959b7216ce9ad0b57094cfbbb91b45796d5c343119c7d3e5a1"
+    },
+    {
+      "key": "lilymanganet",
+      "name": "Read Yuri Manga, Manhwa, Manhua WebComics for Girls Lily Man",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "lilymanganet.js",
+      "apiVersion": 2,
+      "sha256": "8b718b2c165d706e0e08ef8f253ead3e27cdf1a56fdcf6bcbd60d125387e4c97"
     },
     {
       "key": "lofimangacom",
@@ -651,6 +1155,30 @@
       "sha256": "98941566b0bbb8c27c545388cb35a878812f1e5c68e027a6ad6c86e0ab26a6da"
     },
     {
+      "key": "luacomicorg",
+      "name": "Lua Comic",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "luacomicorg.js",
+      "apiVersion": 2,
+      "sha256": "a65279f472cc3a6570ce89ebfe89be65de5f30d8d4ca4a851c22112602efa243"
+    },
+    {
+      "key": "madaradexorg",
+      "name": "Read Free Manga, Manhwa Manhua Online - MadaraDex",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "madaradexorg.js",
+      "apiVersion": 2,
+      "sha256": "cb2a2929777ef3c57df62c7d17184427e4618011eeddca53f355671e35809b01"
+    },
+    {
       "key": "magicemperorscom",
       "name": "Magic Emperor Manga English Scans",
       "version": "0.2.0",
@@ -661,6 +1189,30 @@
       "file": "magicemperorscom.js",
       "apiVersion": 2,
       "sha256": "60c60b55b44f21f69ce882dda1c3ec3dc852d8b42cef360c3a3649d1c39ea8e6"
+    },
+    {
+      "key": "magustoonorg",
+      "name": "Magus Manga",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "magustoonorg.js",
+      "apiVersion": 2,
+      "sha256": "fc4fd4f87e18b666de1223d819c8bcd4b1a5e026ed9af583a7a7f7ce3255bed6"
+    },
+    {
+      "key": "manga168xcom",
+      "name": "Manga168 - เว็บอ่านมังงะ มังฮวา อันดับ1ในไทย อัพเดทไวที่สุด",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "manga168xcom.js",
+      "apiVersion": 2,
+      "sha256": "00ae7f91a72503116879178920930d63d3fd048aea931526bcff6fd907bd368f"
     },
     {
       "key": "manga18freecom",
@@ -675,6 +1227,30 @@
       "sha256": "c42b16e85a8dd72b9fc846c23a06c8337584da193faa6d324d4902ee08a33efb"
     },
     {
+      "key": "manga18fxcom",
+      "name": "Manga18fx",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "manga18fxcom.js",
+      "apiVersion": 2,
+      "sha256": "d4d5788833a90a6e0e5a77436ee22adc8725678eac87085fefdc5f7ca157655c"
+    },
+    {
+      "key": "manga18me",
+      "name": "Read Manga, Manhua & Manhwa in English Online Free at Manga1",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "manga18me.js",
+      "apiVersion": 2,
+      "sha256": "93f8677d1041117937d585c159d076af91d323471567b5a31e7a79ef58524477"
+    },
+    {
       "key": "manga18xnet",
       "name": "Manga18X",
       "version": "0.2.0",
@@ -685,6 +1261,18 @@
       "file": "manga18xnet.js",
       "apiVersion": 2,
       "sha256": "52e2e29db18a4ee1ca0b8054b4ba1baf9ca593bfc80b364135243620c3ad3838"
+    },
+    {
+      "key": "mangaboostcom",
+      "name": "Manga Boost",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "mangaboostcom.js",
+      "apiVersion": 2,
+      "sha256": "059456f479f862614437dfd92f9d73cc0dd4e94386d4ed8786c8d91845e0a862"
     },
     {
       "key": "mangabzcom",
@@ -699,28 +1287,100 @@
       "sha256": "5254de579b8cd7eea81be795c20e8d3219772ed5e7fa555530fb2ee97a139076"
     },
     {
+      "key": "mangackcom",
+      "name": "Read mangack",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "mangackcom.js",
+      "apiVersion": 2,
+      "sha256": "313268a0dbc9f5c865419a882131d2eea8ce7cf01b9476b1ba04e96fcfcd82b3"
+    },
+    {
       "key": "mangacrazynet",
       "name": "MangaCrazy | Read Manhwa, Manhua",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "mangacrazynet.js",
       "apiVersion": 2,
-      "sha256": "26279a2605066edab7a22857ea95eb58ba794968524467904b275379dbfcafb9"
+      "sha256": "b49024b9db603b32f3cc6f459c20cc3051b499463d02b434a4c39abd650c8287"
+    },
+    {
+      "key": "mangadasscom",
+      "name": "Read Manga, Manhua & Manhwa in English Online Free at MangaD",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "mangadasscom.js",
+      "apiVersion": 2,
+      "sha256": "b7ebfc2ad7fce4bf9477709497f0f655b4e925526cf5124e476282beeeb669e1"
+    },
+    {
+      "key": "mangadenizicom",
+      "name": "Türkçe Manga Oku, Manhwa ve Webtoon Oku",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "mangadenizicom.js",
+      "apiVersion": 2,
+      "sha256": "3ddc39e05c303cd823a0125b7aaf44355af0bd939864dd6e169deffdb65ce0fb"
+    },
+    {
+      "key": "mangadistrictcom",
+      "name": "Mangadistrict",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "mangadistrictcom.js",
+      "apiVersion": 2,
+      "sha256": "41f0a68913abef57dd89ca57ae2e39ff058e7b977fdd202bb03719950e78e981"
+    },
+    {
+      "key": "mangadnacom",
+      "name": "MangaDNA",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "mangadnacom.js",
+      "apiVersion": 2,
+      "sha256": "a169b6ab25f74eff5336fb49a824c2b18fc9d2a77bccb81e2491f6ffe4348e18"
+    },
+    {
+      "key": "mangadramacom",
+      "name": "MangaDrama",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "mangadramacom.js",
+      "apiVersion": 2,
+      "sha256": "dcc451d8206d6d434e70fa8b433aa35e5e6d51f150fa880bbd438f55db614ed7"
     },
     {
       "key": "mangaeclipsecom",
       "name": "Manga Eclipse",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "mangaeclipsecom.js",
       "apiVersion": 2,
-      "sha256": "32a24101fb49739a550af092431dc96191897c307006b8668842a9d3a6b1382b"
+      "sha256": "8106143c84d2d2a031ceca6fc13a1ac912dd77093bc82cd7c45577aa25e46bdc"
     },
     {
       "key": "mangaforfreecom",
@@ -759,16 +1419,28 @@
       "sha256": "e6deb4c564f893d8f05d4d887332557f2a19bd37b03d2a1d28103a0f5a940a23"
     },
     {
+      "key": "mangahubus",
+      "name": "MangaHub.us",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "mangahubus.js",
+      "apiVersion": 2,
+      "sha256": "9374ebd463442ada3b9ca5958d3f3f88a29cac6567743c8af08b39f5e8bf1828"
+    },
+    {
       "key": "mangalcnet",
       "name": "Manga-Lc - อ่านมังงะ อ่านการ์ตูน แปลไทย",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "mangalcnet.js",
       "apiVersion": 2,
-      "sha256": "814810f4f19a3eb80b4ecaece644e382dd6780529e98bd7912326b5a27771b3a"
+      "sha256": "5b824cc763f619b03ad0e3f51d540677c8fb4800f142f7bf298e5c81be190626"
     },
     {
       "key": "mangamaniacsorg",
@@ -781,6 +1453,18 @@
       "file": "mangamaniacsorg.js",
       "apiVersion": 2,
       "sha256": "f4edd0381b570d5e6c463a9a16c93aeb783473cc0766363a03e3e97922d0cbd5"
+    },
+    {
+      "key": "mangaparktv",
+      "name": "Mangapark -",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "mangaparktv.js",
+      "apiVersion": 2,
+      "sha256": "5cd32c3b71e25e8e0c5fe7177602d96b4d30120c29fe41c1fef0d00a08a034dc"
     },
     {
       "key": "mangaramacomua",
@@ -807,16 +1491,40 @@
       "sha256": "10f5015f2ee1ccf4b7d7e2ca197ddde5341b42241cf75c33e97abcc9c8b7b5af"
     },
     {
+      "key": "mangareadzcom",
+      "name": "MangaReadz",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "mangareadzcom.js",
+      "apiVersion": 2,
+      "sha256": "a82b297ccf8f410146d966c8378dd8f0d06748e128d76c77a3d11152b0953fb3"
+    },
+    {
+      "key": "mangariomtop",
+      "name": "مانگاریوم",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "mangariomtop.js",
+      "apiVersion": 2,
+      "sha256": "637ddc5e0cc9541931e798920bbb4189a90b5d1260c990df0d5b70a7b654a9d5"
+    },
+    {
       "key": "mangascantradcom",
       "name": "Manga Scantrad",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "mangascantradcom.js",
       "apiVersion": 2,
-      "sha256": "3192c8a7ad744f8f2458b11badb22b1ce656e54695f9adc141c64e8a40131c5a"
+      "sha256": "615000d36d2686a4eac20961d6dbabb8fe5ba1bb145f7ca22d110d1364f6e10e"
     },
     {
       "key": "mangasushiorg",
@@ -831,28 +1539,76 @@
       "sha256": "85e611290fb342504847a789906622ea28f37f8c8923ea38fb8db3bfdcfaf3bc"
     },
     {
+      "key": "mangasususpace",
+      "name": "MangaSusu — Baca manga dan manhwa bahasa Indonesia",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "mangasususpace.js",
+      "apiVersion": 2,
+      "sha256": "ad9dccdffaacd85e0b4350d7a7762358b7db155b66e61c1ea0e4c51544d76cb0"
+    },
+    {
+      "key": "mangathaipluscom",
+      "name": "MangaThaiPlus อ่านมังงะแปลไทย อ่านการ์ตูนออนไลน์ฟรี อัปเดตให",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "mangathaipluscom.js",
+      "apiVersion": 2,
+      "sha256": "53cd6a52430cd94fd34adb1d44d6e57ee51d6e6b2792434d5d92fe5f10a3823c"
+    },
+    {
+      "key": "mangatoporg",
+      "name": "HOME MANGATOP⚡ Top Manhwa | Top Manga | Top Manhua",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "mangatoporg.js",
+      "apiVersion": 2,
+      "sha256": "f9381993d584c698969f33a648709ca6e436df8bddea4e089128cd671485b67b"
+    },
+    {
       "key": "mangawoworg",
       "name": "MangaWOW",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "mangawoworg.js",
       "apiVersion": 2,
-      "sha256": "3db45920e27261e9b0c0948d0a303415849f741fff7efdb2983b1ae5ab22729f"
+      "sha256": "1f95b09a81ebae848ac49eceae630bf90fa88086ad93075972508a0594fc6c88"
+    },
+    {
+      "key": "manhuabuddycom",
+      "name": "ManhuaBuddy: Read HOT Manga, Top Manhua, Best Manhwa Update ",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "manhuabuddycom.js",
+      "apiVersion": 2,
+      "sha256": "d2923e666042296c6580ec827a1d918f71979fad267c49d1bbbebfb833da5ff1"
     },
     {
       "key": "manhuabugcom",
       "name": "ManhuaBug.com",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "manhuabugcom.js",
       "apiVersion": 2,
-      "sha256": "7b4df36ab76359f1252d3673f9659338a62a4138218d212ac10c06f97e3c110f"
+      "sha256": "d36957882c54811e1c83bea0d928b3ac7e6b9cf37949fa162570400b267673ef"
     },
     {
       "key": "manhuaguicc",
@@ -881,14 +1637,14 @@
     {
       "key": "manhuahotcom",
       "name": "ManhuaHot",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "manhuahotcom.js",
       "apiVersion": 2,
-      "sha256": "c9e383deb1023f15fed1f157d706948ddd0f4607b9cb59f5611b6c227f29a718"
+      "sha256": "79c422c1a08c0c33e0c528394cc886c5a9015d8498c9105d27a44e777e699602"
     },
     {
       "key": "manhuanextcom",
@@ -927,6 +1683,42 @@
       "sha256": "efa1e432733c281d9b975d133b4ca0673d9f18246ff01654783425021cd07af6"
     },
     {
+      "key": "manhuaplustop",
+      "name": "Manhuaplus",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "manhuaplustop.js",
+      "apiVersion": 2,
+      "sha256": "fee28609141e85c815163b3d69874d5aca7ec3532b912083d8eda509c0d6b57a"
+    },
+    {
+      "key": "manhuatoporg",
+      "name": "Best Manhwa - Manhua | Manhua Top",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "manhuatoporg.js",
+      "apiVersion": 2,
+      "sha256": "0cd493df94227212dcc5cec190cf83cee24e4c6a6a669ce8b610b9aa396bfbbb"
+    },
+    {
+      "key": "manhuausclub",
+      "name": "Manhuaus Read Manga, Manhwa Manhua Online – Free English Tra",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "manhuausclub.js",
+      "apiVersion": 2,
+      "sha256": "1e8ac6ee274f5329b4ea2a443a7f734ae8a1836b6ddbfaff311a86a80446e7d2"
+    },
+    {
       "key": "manhuausinfo",
       "name": "ManhuaUS",
       "version": "0.2.0",
@@ -937,6 +1729,18 @@
       "file": "manhuausinfo.js",
       "apiVersion": 2,
       "sha256": "87eb899b5c3adf69725e51c690a0526faa7ac8b75de80acee71b867da5546bd0"
+    },
+    {
+      "key": "manhwa18dashcom",
+      "name": "Read Uncensored Adult Manhwa & Webtoons | Manhwa18Dash",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "manhwa18dashcom.js",
+      "apiVersion": 2,
+      "sha256": "479ae83ab856b41758e314b7d981ee9c6bc4ac01eaa96a2e4443f850d9acf55e"
     },
     {
       "key": "manhwa18fun",
@@ -951,16 +1755,40 @@
       "sha256": "79cd53455cf074f11b91ecd30382bc33e2fae8447f7138b5a862b3ab5c950266"
     },
     {
+      "key": "manhwa18txcom",
+      "name": "Manhwa18TX",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "manhwa18txcom.js",
+      "apiVersion": 2,
+      "sha256": "e2915b90f16b42de963ebb4d79504c3c05f8421d82ac9bf85cb40aac49aee318"
+    },
+    {
       "key": "manhwabreakupcom",
       "name": "ManhwaBreakup",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "manhwabreakupcom.js",
       "apiVersion": 2,
-      "sha256": "97f1caf52e68d5c1d894e14b8477e70702fc957e84cf2da7df8d9799478e6fab"
+      "sha256": "08d2b08b202e6c799a133f136cc2059ac4b7601589c46a964533336107730a94"
+    },
+    {
+      "key": "manhwabuddycom",
+      "name": "ManhwaBuddy - Best Webtoon (Korean Manhwa) Online Reader",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "manhwabuddycom.js",
+      "apiVersion": 2,
+      "sha256": "8c2f3e07cb14d26c73850712d2345db5d48f5e8b69184d2d2621ee9169d3ca64"
     },
     {
       "key": "manhwaclubnet",
@@ -975,6 +1803,18 @@
       "sha256": "46f709138afea6375f3ed3bbaa4d77b5919a55a05a43fee6e718e18b97936480"
     },
     {
+      "key": "manhwaddictcom",
+      "name": "Manhwaddict",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "manhwaddictcom.js",
+      "apiVersion": 2,
+      "sha256": "bc588d79f6e90a5ab581201972d72584fb54e5f2797a5aa3da8f874e880a3d5b"
+    },
+    {
       "key": "manhwadencom",
       "name": "Our free library features hundreds of Manhwa - ManhwaDen",
       "version": "0.2.0",
@@ -985,6 +1825,30 @@
       "file": "manhwadencom.js",
       "apiVersion": 2,
       "sha256": "68c643a3c09b3e844550dd3c59d4f3f31f344e61678fcf74eb1ad69373c4492d"
+    },
+    {
+      "key": "manhwagalaxycom",
+      "name": "ManhwaGalaxy - Free Korean Manhwa & Webtoon 18+ Updates",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "manhwagalaxycom.js",
+      "apiVersion": 2,
+      "sha256": "710c3343d737c4f6f93260adb8254eee0ae81d17055d8db41301242113b51f1a"
+    },
+    {
+      "key": "manhwahubto",
+      "name": "ManhwaHub",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "manhwahubto.js",
+      "apiVersion": 2,
+      "sha256": "df29189cd8e1bdc99750cb3e9c1de7b27b673e834949112f26ea1ed0b4a91409"
     },
     {
       "key": "manhwalatinoorg",
@@ -1011,6 +1875,42 @@
       "sha256": "5e1fcdf3dcde368af568353198858d4ccb0b1ab69130e7d25b71d5669afadf7f"
     },
     {
+      "key": "manhwaonlineorg",
+      "name": "ManhwaOnline",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "manhwaonlineorg.js",
+      "apiVersion": 2,
+      "sha256": "e3f5c8973c99cc28c84b6c23e67757e867a46c446a6c2a177d2d4fe751aa6290"
+    },
+    {
+      "key": "manhwatocom",
+      "name": "Read Manhwa Online Free in English",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "manhwatocom.js",
+      "apiVersion": 2,
+      "sha256": "fca9d3e9c5bb544332c6802212b8334c3376d1879f5a4abcdbf9ca3ef903ae29"
+    },
+    {
+      "key": "manhwausnet",
+      "name": "ManhwaUS",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "manhwausnet.js",
+      "apiVersion": 2,
+      "sha256": "671f211a3438054c9f44ce3f1e42f6ef6c2b6dae3d36f5620e715a063ee45125"
+    },
+    {
       "key": "manhwazcom",
       "name": "Manhwaz",
       "version": "0.2.0",
@@ -1035,16 +1935,52 @@
       "sha256": "a4a90731bf9de5928d77b2c5b7026afdcf677fef4e1a38d1e0f7c0ee1e7e1d4c"
     },
     {
+      "key": "mhua5com",
+      "name": "漫画屋",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "漫画屋 中文漫画（HTML 解析 + 章节图直链）",
+      "file": "mhua5com.js",
+      "apiVersion": 2,
+      "sha256": "ebd978609499cefb67294fca945bb43acf8564e7ecc89904dc2c47242eeedbd2"
+    },
+    {
+      "key": "mi2manganet",
+      "name": "mi2manga",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "mi2manganet.js",
+      "apiVersion": 2,
+      "sha256": "5bc30a838d5aa5e4c2c6c55ba205ebf110f8af22252fd3f4950d9d68bb241745"
+    },
+    {
       "key": "mundomanhwacom",
       "name": "Mundo Manhwa",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "mundomanhwacom.js",
       "apiVersion": 2,
-      "sha256": "d99f3169d335172624540b525f69c21862b76d053bfc5eafd1d52d5264be3794"
+      "sha256": "0790deb102e4baa615a707cde580e7b27544ad772c1fa66d70f22880086b8b28"
+    },
+    {
+      "key": "myreadingcomiccom",
+      "name": "MyReadingComic.com",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "myreadingcomiccom.js",
+      "apiVersion": 2,
+      "sha256": "af91ab04d93cf2d2fb5be7ef6deb4ac4c1dfbbc028c7eb874e5bfbf31f1b2826"
     },
     {
       "key": "nanomangacom",
@@ -1061,26 +1997,38 @@
     {
       "key": "nhaduongcom",
       "name": "Nhà Đường",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "nhaduongcom.js",
       "apiVersion": 2,
-      "sha256": "80b79013efd4118fcd8fe95db38db1d299b71dbff2019bc2ad296cafe29a5b33"
+      "sha256": "6663224b797c8031dc5146d17d90b2f2640c49442215eb1b9212e8357e1e018e"
+    },
+    {
+      "key": "nhentaihavenorg",
+      "name": "Hentai Haven - Watch Free Hentai Streaming",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "nhentaihavenorg.js",
+      "apiVersion": 2,
+      "sha256": "3ebf4f84b7668a8202bbcb75c047b1acb47df9bd028325d276fdd0cd75fb9c00"
     },
     {
       "key": "nijitranslationscom",
       "name": "مدونة نيجي",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "nijitranslationscom.js",
       "apiVersion": 2,
-      "sha256": "89575c7a184e84f0859fbffe9c576f106a9766f263e1be2fe2bebab266e0bf9a"
+      "sha256": "c4fb03586d2bcaba0fc4696ca7418ac11bc6aa46ad46d5315e998aa54229eaaa"
     },
     {
       "key": "ninjacomicsxyz",
@@ -1093,6 +2041,18 @@
       "file": "ninjacomicsxyz.js",
       "apiVersion": 2,
       "sha256": "76f5cd4b11c75d56453c09d3edb01efef05c2454817f7a1fc83386d6d07d0f65"
+    },
+    {
+      "key": "nyraxmangacom",
+      "name": "Nyraxmanga - The Best Platform For Reading Manga, Manhwa and",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "nyraxmangacom.js",
+      "apiVersion": 2,
+      "sha256": "47ed395bd4aca8c0a517826ae6d355626f8d92f01337a49d8dad680e819d6d58"
     },
     {
       "key": "octopusmangacom",
@@ -1109,26 +2069,50 @@
     {
       "key": "okdoujinxcom",
       "name": "Ok-Doujin",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "okdoujinxcom.js",
       "apiVersion": 2,
-      "sha256": "244d0017f24a94e9db05ca8cb66fcefe93e4d5e8204a21021858ebb4ce996852"
+      "sha256": "5fef7d2c72e153f7726d20c43fa378b94fc393ab5329146ff1aade0ffe3c649b"
     },
     {
       "key": "opiatoonshop",
       "name": "Opiatoon",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "opiatoonshop.js",
       "apiVersion": 2,
-      "sha256": "d179084351bdb30823c10702d06052feee7ee747095165bd0853ea05d6ab6c12"
+      "sha256": "806dc420563be92ad134ef7e3de753de2014140e0a88c55e2cd615bbdd15f5d5"
+    },
+    {
+      "key": "orchisasiaorg",
+      "name": "Read Hottest Smut Yaoi BL Manhwa Manga for Free &#x2d; Orchi",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "orchisasiaorg.js",
+      "apiVersion": 2,
+      "sha256": "4967d5dc67f487271e3fd7ae1fd3cbaa32becaa8eeac6304085d3a289be2183f"
+    },
+    {
+      "key": "oremanganet",
+      "name": "Oremanga โอเระมังงะ – อ่านการ์ตูน มังงะ มังฮวา แปลไทยออนไลน์",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "oremanganet.js",
+      "apiVersion": 2,
+      "sha256": "d62117bfe5a4679c662124ecde0b89bdc64fa16294076962f2f941d4923b0979"
     },
     {
       "key": "paritehabercom",
@@ -1153,6 +2137,18 @@
       "file": "petrotechsocietyorg.js",
       "apiVersion": 2,
       "sha256": "dd86c6e2c0f50972255d7b047703d5c8da73b7d37cce741507280bdc453cdb21"
+    },
+    {
+      "key": "planetoftoonscom",
+      "name": "Planet Of Toons - ရုပ်ပြစာအုပ်များကို free ဖတ်ရှုနိုင်ပါတယ်။",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "planetoftoonscom.js",
+      "apiVersion": 2,
+      "sha256": "14ac06916ad0a1d9c18e639b5f8140316a7f96870997dd601da667a2d637fd5a"
     },
     {
       "key": "porn91y",
@@ -1191,6 +2187,18 @@
       "sha256": "17a1fda8725740875ed7b40d6b7ceda9c226fec902b1b5ce3bf9483cd9e77d0d"
     },
     {
+      "key": "porncomicsto",
+      "name": "Porn Comics",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "porncomicsto.js",
+      "apiVersion": 2,
+      "sha256": "2ea9622af8c5a2604e639420975bb41ba97e4f2d874b04a38063b1fde18ad732"
+    },
+    {
       "key": "pornddcom",
       "name": "Porndd",
       "version": "0.1.0",
@@ -1201,6 +2209,42 @@
       "file": "pornddcom.js",
       "apiVersion": 2,
       "sha256": "b6b442e20723848a7771fbbc67cc2ebe0825b3020056b79e0e0b58e4c04529e3"
+    },
+    {
+      "key": "pornhwazcom",
+      "name": "Pornhwaz",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "pornhwazcom.js",
+      "apiVersion": 2,
+      "sha256": "a01f91e58a2ed647686580795a14579633e3b4481532f1b29a940167bf4bf900"
+    },
+    {
+      "key": "pornmanhuacom",
+      "name": "Porn Manhua",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "pornmanhuacom.js",
+      "apiVersion": 2,
+      "sha256": "dabab1e12bb4795d7f7574315284567b69305a9af61f982173a81558d058bbba"
+    },
+    {
+      "key": "pornmanhwacom",
+      "name": "Porn-Manhwa",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "pornmanhwacom.js",
+      "apiVersion": 2,
+      "sha256": "8d3cb795f77a197b4dc23a9abd2f8eaf171fda018d3381319b6d7b6baba12e13"
     },
     {
       "key": "porntncom",
@@ -1215,16 +2259,88 @@
       "sha256": "45cdb40e6a4caaca257338d5a9688bec5339294ddf18c684005679ea0deeea9c"
     },
     {
+      "key": "ragnarokscanlationorg",
+      "name": "Ragnarok Scanlation",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "ragnarokscanlationorg.js",
+      "apiVersion": 2,
+      "sha256": "b10b51549744a150b6256508d6a1e4921e0a0e9f806575379df7b09c223c867c"
+    },
+    {
+      "key": "rawdexnet",
+      "name": "RawDEX",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "rawdexnet.js",
+      "apiVersion": 2,
+      "sha256": "a26b71cbe80ca87fd320c956f6274200c94050df9c86e4acefa031f0a802dad9"
+    },
+    {
       "key": "readerdecadencescanscom",
       "name": "Decadence Reader",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "readerdecadencescanscom.js",
       "apiVersion": 2,
-      "sha256": "475e47300db815a2e41520e67432ab85aa07e2ad42c47cb3ada5f2fd1396bd42"
+      "sha256": "12bdc318f1be3e8ad5c00034ccaa0fde3ba91e76d4f6f3da3d3aa9f7ac1ac61c"
+    },
+    {
+      "key": "readmanga18com",
+      "name": "ReadManga18",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "readmanga18com.js",
+      "apiVersion": 2,
+      "sha256": "ba67e5f38ce62a88791145e57366383a037b628c729b8bd23b13c862238c7204"
+    },
+    {
+      "key": "rocksmangacom",
+      "name": "الرئيسية | روكس مانجا",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "rocksmangacom.js",
+      "apiVersion": 2,
+      "sha256": "939c7f4c0d322121351e85e03a6d3f9af971ed7760ba0fd656881e5d94bdfa4a"
+    },
+    {
+      "key": "rokaricomicscom",
+      "name": "rokari comics Immerse Yourself in Comics, Manga, Manhua, and",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "rokaricomicscom.js",
+      "apiVersion": 2,
+      "sha256": "c4f09eba3b93208a3f29710db4e4da3af3ae468cbfae30db8977bce04211907a"
+    },
+    {
+      "key": "ruahapchanhday2com",
+      "name": "Rùa Hấp Chanh Dây - Welcome to RHCD 2",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "ruahapchanhday2com.js",
+      "apiVersion": 2,
+      "sha256": "089bec71ad1c5fbf06b6f19221941892158730abbf3618bb10c2d9782331553a"
     },
     {
       "key": "rubycomicsnet",
@@ -1251,6 +2367,18 @@
       "sha256": "538c3fd13619c6f7dbb4f897a90194311d6184032833388b779e3aa29f3e03e1"
     },
     {
+      "key": "shirodoujincom",
+      "name": "ShiroDoujin - Tempat Baca dan Download Komik Doujin Hentai M",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "shirodoujincom.js",
+      "apiVersion": 2,
+      "sha256": "f3cc962e15579743f025c4fb0657d6a1587bba3501ac3352f28eccf17a4dd0be"
+    },
+    {
       "key": "shooshtimecom",
       "name": "Best Free Porn Tube Site for HD Adult Videos & More - Shoosh",
       "version": "0.1.0",
@@ -1265,14 +2393,14 @@
     {
       "key": "snapmangacom",
       "name": "Snap-Manga.Com | มังงะ อ่านมังงะ การ์ตูน อ่านการ์ตูน",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "snapmangacom.js",
       "apiVersion": 2,
-      "sha256": "89be0bd8f0bd44dcaacf553f0c901aa9f1bd50f083539b1885d6c3785c8b5ae2"
+      "sha256": "06a0d42a15686f97137625c019e2c63f7792017d92abc47ce853d70d75970ad8"
     },
     {
       "key": "stepsonporncom",
@@ -1287,40 +2415,52 @@
       "sha256": "10627305ff93aaea98bfcf6ab283e98c12af29158c89adbb46ebadc3e5997d1e"
     },
     {
+      "key": "summertoonsonline",
+      "name": "Summertoons",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "summertoonsonline.js",
+      "apiVersion": 2,
+      "sha256": "9d49f3ccf4c6d082d009e59d5ccbfbe6b79ad893389a9c5d946a3145e1adeee8"
+    },
+    {
       "key": "tankouhentaicom",
       "name": "Tankou Hentai - Mangá Hentai PTBR - Colorido, Sem Censura, Tankoubon",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "tankouhentaicom.js",
       "apiVersion": 2,
-      "sha256": "13d2bf9dca0c4bfe011e050dabc309de517a24953262d531d5b838389bd807c7"
+      "sha256": "97f3fb245f8b5901c35917127be5f8f6564f7587f03b0b9818404ac74db0d8b3"
     },
     {
       "key": "tarotscanscom",
       "name": "Tarot Scans",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "tarotscanscom.js",
       "apiVersion": 2,
-      "sha256": "18e81ed6a573c86fbc8b8e9e13a9cee3dca8ae14b283e4b3dcb7a9005001d8c6"
+      "sha256": "d4c6d25f58c49b7125a5bbd5138807baa0b796a4059f1206bb45770d6664f045"
     },
     {
       "key": "templetoonsorg",
       "name": "Temple Scan",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "templetoonsorg.js",
       "apiVersion": 2,
-      "sha256": "ad1d85d774f926145dfc2e4f677d5251dd3ae48dcc7fc2fe0fa019e8c224602d"
+      "sha256": "573774c750a899b3d506167e3bda095f3f3c9f7fb5e66551511e77056fbe7553"
     },
     {
       "key": "tentaclesblnet",
@@ -1347,76 +2487,112 @@
       "sha256": "ca50993073e65fb4419027fc28ff524c5bea1c5ee10fe63b4e255fe286f5e3a6"
     },
     {
+      "key": "tiamanhwacom",
+      "name": "Tia Manhwa",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "tiamanhwacom.js",
+      "apiVersion": 2,
+      "sha256": "96e0972a35047c93f5ae4b1133aa53242ec50c41f7ee56744141564d9cd2571b"
+    },
+    {
+      "key": "tooncrazecom",
+      "name": "ToonCraze",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "tooncrazecom.js",
+      "apiVersion": 2,
+      "sha256": "31858bda00805dcdc09cf77f449dd797851de03de6aa07d08d3f9724e99819b7"
+    },
+    {
+      "key": "toonizycom",
+      "name": "Toonizy",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "toonizycom.js",
+      "apiVersion": 2,
+      "sha256": "2791fc1440781ae26b2626baa4604998ade80b37445a3122ac7c51467941addb"
+    },
+    {
       "key": "topcomicpornocom",
       "name": "TopComicPorno.com",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "topcomicpornocom.js",
       "apiVersion": 2,
-      "sha256": "0bad97af6368e8c0c6d3d1b73a81d8744222dd4ae6673b35ae04741563e5783e"
+      "sha256": "ff37d57866c61fe26c70be68746f17eb2c07ca96cc9895d91d5b3dee5e9f51d8"
     },
     {
       "key": "topmanhuanet",
       "name": "TopManhua | Read Manhwa, Manhua",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "topmanhuanet.js",
       "apiVersion": 2,
-      "sha256": "58a4308f7def4128425d3a62b15731469db8804e078059e4401e8dc9b89c6978"
+      "sha256": "9886b5a9c596a047b86b0d04f73a9fb4dee6c87a8bb23f7a0d2ac24b068c26f7"
     },
     {
       "key": "tortugaceviricom",
       "name": "Tortuga Çeviri",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "tortugaceviricom.js",
       "apiVersion": 2,
-      "sha256": "c9642c53f9fb6b8d6748a7934a732db92e5918932463c4cca9ba848a5a76c226"
+      "sha256": "97b51ec9cfead35835af0ffe551b19ba69a3f7e35eed3fc5dd9d61168d5693b4"
     },
     {
       "key": "tritiniaorg",
       "name": "Tritinia Scans",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "tritiniaorg.js",
       "apiVersion": 2,
-      "sha256": "b11250af1748e0417072bb01ae42cc349cf040eeb90266f4d87a0395ceefe8e9"
+      "sha256": "8a9bc883d70e28bcfaefbd92883926d1eb397c835f97ca94724e79971c967d03"
     },
     {
       "key": "trmangaokucom",
       "name": "Türkçe Webtoon Oku | Manga Oku &#8211; Ücretsiz Türkçe Manga Oku &#8211; Webtoon Oku",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "trmangaokucom.js",
       "apiVersion": 2,
-      "sha256": "9a1d2a15c3c26741025232ea1410c2047c71c6e0e4e617fe2f522b461ae2ca23"
+      "sha256": "5ce6b6478f15ae4b8bb3d90ec8f9d55c1c17210b6b897b166737ca4f74a361a2"
     },
     {
       "key": "tuhafscanscom",
       "name": "Tuhaf Scans",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "tuhafscanscom.js",
       "apiVersion": 2,
-      "sha256": "65f3d4ee0519f72d7891f4d1bcd39bef26dd65d20726ec564640abe2ad6a3007"
+      "sha256": "b90b34e4dc0998ec2910bd1632dae6c54fc6b760d6aed90b1fda4c97a4f4124c"
     },
     {
       "key": "twmangacom",
@@ -1467,6 +2643,30 @@
       "sha256": "41daaf3f2e7477c6ccbbd1f0fc5e0a9828a0da1173c7cba1da0359e68cff5505"
     },
     {
+      "key": "voidscanscom",
+      "name": "Hive Toon",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "voidscanscom.js",
+      "apiVersion": 2,
+      "sha256": "eff1a27ef5ea32b1d6aa6a7f1f83769ea67388f840d48fb1b1824d2231df6a81"
+    },
+    {
+      "key": "voratoonco",
+      "name": "VoraToon - Baca Komik Online Bahasa Indonesia",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "voratoonco.js",
+      "apiVersion": 2,
+      "sha256": "9c7e4bd4abb37a3a619df9a2870551cc7d147239b3c2806d15c5f637af1e98d8"
+    },
+    {
       "key": "watchpornto",
       "name": "WatchPorn",
       "version": "0.1.0",
@@ -1477,6 +2677,18 @@
       "file": "watchpornto.js",
       "apiVersion": 2,
       "sha256": "b823b75b33ae906a55fa9c82db32c8f2f6010ba9a4efdcdfe19bfc687409a41b"
+    },
+    {
+      "key": "webtoonscanorg",
+      "name": "Webtoonscan",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "webtoonscanorg.js",
+      "apiVersion": 2,
+      "sha256": "6417a22635066121f30b4dc4943140c608050c3ea9cba699bdb03d6ffaa0e150"
     },
     {
       "key": "wnacgcom",
@@ -1527,6 +2739,18 @@
       "sha256": "41ddf8ebb9545515f706db48cd185a855ec4ef24257c8b3ee713f425c3b88ff0"
     },
     {
+      "key": "xcomicme",
+      "name": "XCOMIC.ME :: Read Free Comic Online",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "xcomicme.js",
+      "apiVersion": 2,
+      "sha256": "6d0a867e5671f8d1f4a72791c1c8fcbea0ab33ade65b02d4e21edbae7129e5e5"
+    },
+    {
       "key": "xpeecom",
       "name": "Welcome to xpee. Scat videos, Panty poop,girls pooping and p",
       "version": "0.1.0",
@@ -1541,14 +2765,26 @@
     {
       "key": "yakshacomicscom",
       "name": "YakshaComics",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "doujin",
       "description": "在线漫画，支持最新、热门与搜索",
       "file": "yakshacomicscom.js",
       "apiVersion": 2,
-      "sha256": "c922233f01650f3b11b876d74b83794d91974a5b7e0b88e57c7caad210f9c3ce"
+      "sha256": "cc8b1f1bced9805dd1627c59673bf61e7304bd35a4c614c1f42cf67c2cbe365f"
+    },
+    {
+      "key": "yaoiscanorg",
+      "name": "Yaoi Scan",
+      "version": "0.2.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "yaoiscanorg.js",
+      "apiVersion": 2,
+      "sha256": "e02a4cb311529ba56f9d003ce5fc806555afef1abe9368f3527d286290a2c324"
     },
     {
       "key": "yymanhuacom",

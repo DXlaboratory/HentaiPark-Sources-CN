@@ -1,736 +1,342 @@
 (function () {
 const CFG = {
   "key": "manhuaguicom",
-  "name": "看漫画",
+  "name": "手机看漫画_飒漫乐画_妃夕妍雪 - 看漫画手机版首页",
   "language": "zh",
-  "color": "#2F7ED8",
-  "homepage": "https://m.manhuagui.com",
-  "description": "看漫画 中文漫画（HTML 解析 + 章节图直链）",
+  "color": "#8E44AD",
+  "homepage": "https://manhuagui.com",
+  "description": "在线漫画，支持最新、热门与搜索",
   "domains": [
     "manhuagui.com",
-    "m.manhuagui.com"
+    "cf.mhgui.com",
+    "ad.sitemaji.com"
   ],
-  "BASE": "https://m.manhuagui.com",
-  "imageHeaders": {},
+  "BASE": "https://manhuagui.com",
+  "imageHeaders": {
+    "Referer": "https://manhuagui.com/"
+  },
   "media": {
     "mode": "native",
-    "origin": "https://m.manhuagui.com",
+    "origin": "https://manhuagui.com",
     "scope": "session"
   },
-  "imageHosts": [
-    "cf.mhgui.com",
-    "mhgui.com",
-    "hamreus.com"
+  "mangaPath": "/",
+  "itemPath": "/comic/",
+  "pathRe": "",
+  "linkPatterns": [
+    "manhuagui\\.com/(?:manga|comic|manhua|series|serie|oeuvre)/([^/?#]+)"
   ],
-  "listUrl": "/list/",
-  "listPagePattern": null,
-  "searchUrl": null,
-  "searchParam": null,
-  "searchPathTpl": "/s/%s.html",
-  "cardSelector": "#detail li",
-  "cardLink": "a[href^=\"/comic/\"]",
-  "cardTitle": "h3",
-  "cardCover": "img[data-src], img",
-  "detailUrlTpl": "/comic/%s/",
-  "detailTitle": "h1",
-  "detailCover": ".book-detail .thumb img, .book-cover p.hcover img, img[src*=\"cpic\"]",
-  "chapterLink": "#chapterList li a, #chapter-list-0 .chapter-list ul li a, .chapter-list li a",
-  "chapterSkipRe": "/comic/\\d+/$",
-  "pagesKind": "mhg",
-  "pageSelector": null,
-  "pageAttr": "data-src, src",
-  "pageHostFilter": false,
-  "referer": true,
-  "pageHostRewrite": [],
-  "syntheticTpl": null,
-  "syntheticLabel": null
+  "idPattern": "^[A-Za-z0-9_\\-%.]{1,200}$"
 };
+/* Madara / WordPress 漫画模板站点：由 tools/gen.mjs 从 sites/manga.json 生成，勿手改。 */
+// 列表卡片：老选择器（Madara 官方）优先；命中不足 8 条时退回「锚点+封面」通用采集，
+// 以覆盖 .manga__item / .item-thumb / .mp-grid / .agrid / .ori-card 等主题化结构。
+const MP_SKIP = /^(?:page|tag|tags|genre|genres|category|cat|categoria|genero|the-loai|author|artist|artists|search|user|users|feed|comment|comments|ajax|api|wp-json|wp-admin|wp-content|wp-includes|login|register|lost-password|cart|checkout|chapters|chapter|latest|new|popular|adult|language|languages|images|image|assets|static|baca|collections|collection|manga-genre|manga-tag|manga-author|manga-artist|manga-status|manhwa-genre|manhua-genre|comic-genre|comic-author|book-genre|publication-genre|webtoon-genre|tag-manhwa|manhua-tag|raw-manga|manga-raw)$/i;
+const MP_TAXON = /(?:^|-)(?:genre|genres|tags?|author|artist|status|language|categor(?:y|ia)|cat)$/i;
+const MP_JUNK = 'img,svg,picture,source,script,style,.mp-metarow,.mp-dot,.ac-status,.ac-ch,.ac-views,.chapter,.chapter-item,.post-on,.latest-chap,.manga-title-badges,.badge,.ori-card-note,.ori-card-sub,.rating,.rate,.status,.c-tabs-item__content .meta';
+const MP_STATUS = /^(?:en curso|on[\s-]?going|ongoing|completed|completo|finalizado|em curso|en cours|hiatus|en hiatus|dropped|dropado|en pausa|pausado|em andamento)\s*[:\-·|]?\s*/i;
+const MP_BAD = /^(?:top|new|hot|up|novo|18\+|adult|mature|smut|ecchi|nuevo|nouveau)$/i;
 
-// 中文漫画站通用模板：所有选择器 / 域名 / Referer 开关由 CFG 注入。
-// 生成器：tools/gen-zh.mjs。CFG 字段见该文件的 CURATED 表。
-// pagesKind: html | packed | qtcms | mhg（SMH.reader / SMH.imgData）
+Park.register(Object.assign({}, CFG, {
+  version: '0.2.0',
+  minAppVersion: '0.15.6',
+  type: 'comic',
+  category: 'doujin',
+  network: {mode: 'native', vpnHint: true},
+  defaultFeed: 'latest',
+  feeds: [{key: 'latest', label: '最新更新'}, {key: 'popular', label: '热门'}, {key: 'new', label: '新上架'}],
+  rankings: [
+    {key: 'hot', label: '热门', category: 'doujin', section: 'site', metric: 'views', feed: 'popular'},
+    {key: 'fresh', label: '新上架', category: 'doujin', section: 'site', metric: 'date', feed: 'new'},
+  ],
 
-const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
-const B64_INDEX = (() => {
-  const m = {};
-  for (let i = 0; i < B64.length; i++) m[B64[i]] = i;
-  return m;
-})();
+  siteUrl(value) { return Park.url.site(this, value); },
+  abs(value) {
+    const raw = String(value || '').trim();
+    if (!raw || /^data:/.test(raw)) return '';
+    try {
+      const u = new URL(raw.replace(/^\/\//, 'https://'), this.BASE);
+      return Park.url.parse(u.href, this.BASE, [u.hostname])?.href || '';
+    } catch (_) { return ''; }
+  },
+  slugOf(href) {
+    const u = this.siteUrl(href);
+    if (!u) return '';
+    const m = this.pathRe ? new RegExp(this.pathRe).exec(u.pathname) : /^\/(?:manga|comic|manhua|series)\/([^/]+)/.exec(u.pathname);
+    return m ? decodeURIComponent(m[1]) : '';
+  },
+  idValue(value) {
+    const raw = String(value).trim().replace(/^\/+|\/+$/g, '').replace(/^.*\/(?:manga|comic|manhua|series)\//, '');
+    const slug = raw.split('/')[0].split('?')[0];
+    if (!slug || slug.length > 200) throw Park.error('NOT_FOUND', '作品编号无效');
+    return slug;
+  },
+  workUrl(value) { return this.BASE + (this.itemPath || this.mangaPath || '/manga/') + this.idValue(value) + '/'; },
 
-function b64Bytes(input) {
-  const s = String(input || '').replace(/[^A-Za-z0-9+/=]/g, '');
-  const out = [];
-  let buf = 0;
-  let bits = 0;
-  for (let i = 0; i < s.length; i++) {
-    const ch = s[i];
-    if (ch === '=') break;
-    const v = B64_INDEX[ch];
-    if (v === undefined) continue;
-    buf = (buf << 6) | v;
-    bits += 6;
-    if (bits >= 8) {
-      bits -= 8;
-      out.push((buf >> bits) & 0xff);
+  async page(url) {
+    if (!this.siteUrl(url)) throw Park.error('CONFIG', '页面地址无效');
+    const res = await this.http.get(url);
+    if (!res.ok) {
+      if (res.status === 404) throw Park.error('NOT_FOUND', '页面不存在');
+      throw Park.error('HTTP', '站点返回 HTTP {status}', {params: {status: res.status}, status: res.status});
     }
-  }
-  return out;
-}
+    Park.url.response(this, res, url);
+    return {html: res.body, doc: Park.html.parse(res.body)};
+  },
 
-function bytesToUtf8(bytes) {
-  let s = '';
-  for (let i = 0; i < bytes.length; ) {
-    const b = bytes[i++];
-    if (b < 0x80) {
-      s += String.fromCharCode(b);
-    } else if (b < 0xe0) {
-      s += String.fromCharCode(((b & 0x1f) << 6) | (bytes[i++] & 0x3f));
-    } else if (b < 0xf0) {
-      const b2 = bytes[i++];
-      const b3 = bytes[i++];
-      s += String.fromCharCode(((b & 0x0f) << 12) | ((b2 & 0x3f) << 6) | (b3 & 0x3f));
-    } else {
-      const b2 = bytes[i++];
-      const b3 = bytes[i++];
-      const b4 = bytes[i++];
-      let cp = ((b & 0x07) << 18) | ((b2 & 0x3f) << 12) | ((b3 & 0x3f) << 6) | (b4 & 0x3f);
-      cp -= 0x10000;
-      s += String.fromCharCode(0xd800 + (cp >> 10), 0xdc00 + (cp & 0x3ff));
+  coverIn(el) {
+    const img = el.querySelector('img');
+    if (!img) return '';
+    return this.abs(this.imgSrc(img));
+  },
+
+  imgSrc(img) {
+    return img.getAttribute('data-src') || img.getAttribute('data-lazy-src') || img.getAttribute('data-original')
+      || img.getAttribute('data-srcset') || img.getAttribute('src') || '';
+  },
+
+  // 两段式作品路径（/manga/<slug>/、/serie/<slug>/、/oeuvre/<slug>/ …）的首段。
+  cardLike(a) {
+    if (a.querySelector('img')) return true;
+    if (a.getAttribute('title')) return true;
+    return !!a.querySelector('h1,h2,h3,h4,h5');
+  },
+  itemPrefix(doc) {
+    const raw = String(this.itemPath || this.mangaPath || '/manga/').replace(/^\/+|\/+$/g, '');
+    const prefer = raw && !MP_SKIP.test(raw.split('/')[0]) ? raw : '';
+    const tally = new Map();
+    for (const a of doc.querySelectorAll('a[href]')) {
+      const u = this.siteUrl(a.getAttribute('href'));
+      if (!u) continue;
+      const segs = u.pathname.replace(/^\/+|\/+$/g, '').split('/');
+      if (segs.length !== 2 || !segs[1] || segs[1].length > 200) continue;
+      if (MP_SKIP.test(segs[0]) || MP_TAXON.test(segs[0])) continue;
+      if (!this.cardLike(a)) continue;
+      tally.set(segs[0], (tally.get(segs[0]) || 0) + 1);
     }
-  }
-  return s;
-}
+    if (prefer && (tally.get(prefer) || 0) >= 3) return prefer;
+    let best = '', n = 0;
+    for (const [k, v] of tally) if (v > n) { best = k; n = v; }
+    return n >= 3 ? best : '';
+  },
 
-// LZ-string decompressFromBase64 的标准实现（getBaseValue 走 base64 字母表）。
-function lzFromBase64(input) {
-  const s = String(input || '');
-  const valAt = (i) => {
-    const v = B64_INDEX[s[i]];
-    return v === undefined ? 0 : v;
-  };
-  const data = {val: valAt(0), position: 32, index: 1};
-  const readBits = (n) => {
-    let bits = 0;
-    let power = 1;
-    const maxpower = 1 << n;
-    while (power !== maxpower) {
-      const resb = data.val & data.position;
-      data.position >>= 1;
-      if (data.position === 0) {
-        data.position = 32;
-        data.val = valAt(data.index++);
-      }
-      bits |= (resb > 0 ? 1 : 0) * power;
-      power <<= 1;
-    }
-    return bits;
-  };
-  const dict = [];
-  let enlargeIn = 4;
-  let dictSize = 4;
-  let numBits = 3;
-  let entry = '';
-  let w = '';
-  const result = [];
-  const type = readBits(2);
-  if (type === 0) w = String.fromCharCode(readBits(8));
-  else if (type === 1) w = String.fromCharCode(readBits(16));
-  else return '';
-  dict[3] = w;
-  result.push(w);
-  for (;;) {
-    if (data.index > s.length + 2) return result.join('');
-    let c = readBits(numBits);
-    if (c === 0) {
-      dict[dictSize++] = String.fromCharCode(readBits(8));
-      c = dictSize - 1;
-      enlargeIn--;
-    } else if (c === 1) {
-      dict[dictSize++] = String.fromCharCode(readBits(16));
-      c = dictSize - 1;
-      enlargeIn--;
-    } else if (c === 2) {
-      return result.join('');
-    }
-    if (enlargeIn === 0) {
-      enlargeIn = 1 << numBits;
-      numBits++;
-    }
-    if (dict[c] !== undefined) entry = dict[c];
-    else if (c === dictSize) entry = w + w.charAt(0);
-    else return result.join('');
-    result.push(entry);
-    dict[dictSize++] = w + entry.charAt(0);
-    enlargeIn--;
-    w = entry;
-    if (enlargeIn === 0) {
-      enlargeIn = 1 << numBits;
-      numBits++;
-    }
-  }
-}
+  // 标题优先级：页内标题节点 > title 属性 > 去掉状态/分类后的锚文本。
+  titleOf(a) {
+    const head = a.querySelector('h1,h2,h3,h4,h5,.post-title,.ac-t,.ori-card-title,.ori-spot-titre,.manga-title,.h4');
+    const headText = head ? Park.html.text(head) : '';
+    const attr = String(a.getAttribute('title') || '').trim();
+    const clone = a.cloneNode(true);
+    for (const junk of clone.querySelectorAll(MP_JUNK)) junk.remove();
+    const text = Park.html.text(clone).replace(MP_STATUS, '').replace(/\s+/g, ' ').trim();
+    const pick = [[headText, 3], [attr, 2], [text, 1]]
+      .filter(([v, s]) => v && v.length >= 2 && !MP_BAD.test(v) && !/^(?:chapter|cap[ií]tulo|ch\.|chap\.)\s*\d/i.test(v))
+      .sort((x, y) => y[1] - x[1] || y[0].length - x[0].length)[0];
+    return pick ? {title: pick[0], score: pick[1]} : {title: '', score: 0};
+  },
 
-function matchPair(s, open, openCh, closeCh) {
-  let depth = 0;
-  let quote = '';
-  for (let i = open; i < s.length; i++) {
-    const c = s[i];
-    if (quote) {
-      if (c === '\\') { i++; continue; }
-      if (c === quote) quote = '';
-      continue;
-    }
-    if (c === "'" || c === '"') { quote = c; continue; }
-    if (c === openCh) depth++;
-    else if (c === closeCh) { depth--; if (!depth) return i; }
-  }
-  return -1;
-}
-
-function splitTop(s) {
-  const out = [];
-  let depth = 0;
-  let quote = '';
-  let buf = '';
-  for (let i = 0; i < s.length; i++) {
-    const c = s[i];
-    if (quote) {
-      buf += c;
-      if (c === '\\') { buf += s[++i] === undefined ? '' : s[i]; continue; }
-      if (c === quote) quote = '';
-      continue;
-    }
-    if (c === "'" || c === '"') { quote = c; buf += c; continue; }
-    if ('([{'.indexOf(c) >= 0) { depth++; buf += c; continue; }
-    if (')]}'.indexOf(c) >= 0) { depth--; buf += c; continue; }
-    if (c === ',' && depth === 0) { out.push(buf); buf = ''; continue; }
-    buf += c;
-  }
-  if (buf.trim()) out.push(buf);
-  return out;
-}
-
-// 反解 packer 字符串字面量里的 \xNN / \uNNNN / 引号转义。
-function decodeJsEscapes(raw) {
-  let out = '';
-  for (let i = 0; i < raw.length; i++) {
-    const c = raw[i];
-    if (c !== '\\') { out += c; continue; }
-    const n = raw[++i];
-    if (n === 'x') { out += String.fromCharCode(parseInt(raw.slice(i + 1, i + 3), 16)); i += 2; }
-    else if (n === 'u') { out += String.fromCharCode(parseInt(raw.slice(i + 1, i + 5), 16)); i += 4; }
-    else if (n === 'n') out += '\n';
-    else if (n === 't') out += '\t';
-    else if (n === 'r') out += '\r';
-    else if (n === '\n') { /* 续行 */ }
-    else if (n !== undefined) out += n;
-  }
-  return out;
-}
-
-function readStringAt(s, i) {
-  const q = s[i];
-  if (q !== "'" && q !== '"') return null;
-  let raw = '';
-  i++;
-  while (i < s.length) {
-    const c = s[i];
-    if (c === '\\') { raw += c + s[i + 1]; i += 2; continue; }
-    if (c === q) return {value: decodeJsEscapes(raw), next: i + 1};
-    raw += c;
-    i++;
-  }
-  return null;
-}
-
-// Dean Edwards packer（dm5/mangabz/1kkk/manhuagui 都用它；调用名可能是 eval、
-// window["\x65\x76\x61\x6c"] 或 .g()，所以只锚 function(p,a,c,k,e,...) 并做括号配对。
-function unpackPacker(src) {
-  const s = String(src || '');
-  const at = s.indexOf('function(p,a,c,k,e,');
-  if (at < 0) return null;
-  const paramsEnd = matchPair(s, s.indexOf('(', at), '(', ')');
-  if (paramsEnd < 0) return null;
-  const bodyEnd = matchPair(s, s.indexOf('{', paramsEnd), '{', '}');
-  if (bodyEnd < 0) return null;
-  const argsOpen = s.indexOf('(', bodyEnd);
-  if (argsOpen < 0) return null;
-  const argsEnd = matchPair(s, argsOpen, '(', ')');
-  if (argsEnd < 0) return null;
-  const args = splitTop(s.slice(argsOpen + 1, argsEnd));
-  if (args.length < 4) return null;
-  const payload = readStringAt(args[0].trim(), 0);
-  const base = parseInt(args[1], 10);
-  const count = parseInt(args[2], 10);
-  const kStr = readStringAt(args[3].trim(), 0);
-  if (!payload || !base || !count || !kStr) return null;
-  // 词典有三种形态：明文 'a|b|c'、base64(LZ-string)、base64(UTF-16)。以「条目数 == count」判定，
-  // 否则 base64 二进制里偶然出现的 0x7C 会被误当作分隔符。
-  let keys = kStr.value.split('|');
-  let bestScore = keys.length === count ? 3 : keys.length > 1 ? 1 : 0;
-  if (/^[A-Za-z0-9+/=]{16,}$/.test(kStr.value)) {
-    const candidates = [bytesToUtf8(b64Bytes(kStr.value)), lzFromBase64(kStr.value)];
-    for (const text of candidates) {
-      if (!text) continue;
-      const arr = text.split('|');
-      const score = arr.length === count ? 3 : arr.length > 1 ? 1 : 0;
-      if (score > bestScore) { bestScore = score; keys = arr; }
-    }
-  }
-  const alpha = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ+/';
-  const indexOf = (word) => {
-    let n = 0;
-    for (const ch of word) {
-      const v = alpha.indexOf(ch);
-      if (v < 0) return -1;
-      n = n * base + v;
-    }
-    return n;
-  };
-  // 只有 c<count 且词典有值才替换；payload 里的数字（如 cid/key）必须原样保留。
-  return payload.value.replace(/[0-9A-Za-z]+/g, (w) => {
-    const n = indexOf(w);
-    if (n < 0 || n >= count) return w;
-    const word = keys[n];
-    return word === undefined ? w : word;
-  });
-}
-
-// 从解包文本里取 URL 数组（newImgs / chapterImages / images），单双引号都吃。
-function extractArray(text, name) {
-  const s = String(text || '');
-  const re = new RegExp('(?:^|[^\\w$])\\b' + name + '\\b[\"\']?\\s*[:=]\\s*\\[', 'g');
-  let m;
-  while ((m = re.exec(s))) {
-    const open = s.indexOf('[', m.index);
-    const close = matchPair(s, open, '[', ']');
-    if (close < 0) continue;
-    const body = s.slice(open + 1, close);
-    const out = [];
-    const qre = /'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"/g;
-    let q;
-    while ((q = qre.exec(body))) out.push(decodeJsEscapes(q[1] !== undefined ? q[1] : q[2]));
-    if (out.length) return out;
-  }
-  return [];
-}
-
-function balancedObject(text, openIdx) {
-  const s = String(text || '');
-  if (openIdx < 0 || s[openIdx] !== '{') return null;
-  const end = matchPair(s, openIdx, '{', '}');
-  if (end < 0) return null;
-  return s.slice(openIdx, end + 1);
-}
-
-function splitSelectors(sel) {
-  if (!sel) return [];
-  return String(sel)
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean);
-}
-
-// 通用缩略图：把站点自己的 CDN 缩略参数去掉（mhua5 的 !cover-400）。
-function fullSizeCover(url) {
-  return String(url || '').replace(/!cover-\d+$/i, '').replace(/!cover$/i, '');
-}
-
-Park.register(
-  Object.assign({}, CFG, {
-    version: '0.1.0',
-    type: 'comic',
-    category: 'doujin',
-    minAppVersion: '0.15.6',
-    network: {mode: 'native', vpnHint: true},
-    defaultFeed: 'latest',
-    feeds: [{key: 'latest', label: '最新更新'}],
-    rankings: [],
-
-    siteUrl(value) {
-      return Park.url.site(this, value);
-    },
-
-    // 图床镜像改写：CFG.pageHostRewrite = [['s1.bzcdn.net','static-tw.baozimh.com'], ...]。
-    // bzcdn 的 s1 会 302 到 per-DC 边缘，该边缘在部分网络被墙；static-tw 同路径可直接取图。
-    rewriteHost(u) {
-      const list = this.pageHostRewrite || [];
-      for (const pair of list) {
-        if (!Array.isArray(pair) || pair.length < 2) continue;
-        const from = String(pair[0] || '').toLowerCase();
-        const to = String(pair[1] || '');
-        if (!from || !to) continue;
-        try {
-          const url = new URL(u);
-          if (url.hostname.toLowerCase() === from || url.hostname.toLowerCase().endsWith('.' + from)) {
-            url.hostname = to;
-            return url.toString();
-          }
-        } catch (_) { /* 相对地址忽略 */ }
-      }
-      return u;
-    },
-
-    abs(raw) {
-      if (!raw) return '';
-      let u = String(raw).trim();
-      if (u.startsWith('data:')) return '';
-      if (u.startsWith('//')) u = 'https:' + u;
-      if (!/^https?:/i.test(u)) {
-        try {
-          u = new URL(u, this.BASE).href;
-        } catch (_) {
-          return '';
-        }
-      }
-      const host = (() => {
-        try {
-          return new URL(u).hostname;
-        } catch (_) {
-          return '';
-        }
-      })();
-      // 站点图片域常带 http，统一升 https（AS 端明文会被拦）。
-      if (/^http:/i.test(u) && this.imageHosts && this.imageHosts.some((h) => host === h || host.endsWith('.' + h))) {
-        u = 'https:' + u.slice(5);
-      }
-      return u;
-    },
-
-    textOf(el) {
-      if (!el) return '';
-      return String(el.textContent || '')
-        .replace(/\s+/g, ' ')
-        .trim();
-    },
-
-    attrOf(el, names) {
-      if (!el) return '';
-      for (const n of names) {
-        const v = el.getAttribute ? el.getAttribute(n) : '';
-        if (v && !/^data:image\/(gif|svg)/i.test(v)) return v;
-      }
-      return '';
-    },
-
-    pageHeaders(url) {
-      if (!this.referer) return {};
-      return {referer: url || this.BASE + '/'};
-    },
-
-    async page(url, opts) {
-      const href = this.abs(url);
-      if (!href || !this.siteUrl(href)) throw Park.error('CONFIG', '域名不在清单内: ' + href);
-      const res = await this.http.get(href, Object.assign({headers: this.pageHeaders(href)}, opts || {}));
-      if (!res || res.status === 0) throw Park.error('NETWORK', '请求失败: ' + href);
-      if (res.status === 404) throw Park.error('NOT_FOUND', '页面不存在: ' + href);
-      if (res.status >= 400) throw Park.error('HTTP', 'HTTP ' + res.status + ': ' + href);
-      Park.url.response(this, res, href);
-      const html = res.body || '';
-      return {html, doc: Park.html.parse(html), url: res.url || href};
-    },
-
-    listUrlFor(page) {
-      const n = Math.max(1, Math.floor(Number(page) || 1));
-      if (n === 1 || !this.listPagePattern) return this.listUrl;
-      return this.listPagePattern.replace('%d', String(n));
-    },
-
-    searchUrlFor(keyword) {
-      const kw = String(keyword || '').trim();
-      if (!kw) return '';
-      if (this.searchPathTpl) return this.searchPathTpl.replace('%s', encodeURIComponent(kw));
-      if (!this.searchUrl) return '';
-      const sep = this.searchUrl.indexOf('?') >= 0 ? '&' : '?';
-      return this.searchUrl + sep + (this.searchParam || 'q') + '=' + encodeURIComponent(kw);
-    },
-
-    detailUrlFor(id) {
-      const v = String(id || '').trim();
-      if (!v) return '';
-      if (/^https?:/i.test(v)) return v;
-      if (v.startsWith('/')) return this.abs(v);
-      return this.abs((this.detailUrlTpl || '/comic/%s').replace('%s', v));
-    },
-
-    chapterUrlFor(id) {
-      const v = String(id || '').trim();
-      if (!v) return '';
-      if (/^https?:/i.test(v)) return v;
-      if (v.startsWith('/')) return this.abs(v);
-      return this.abs((this.chapterUrlTpl || '/m%s/').replace('%s', v));
-    },
-
-    idFromHref(href) {
-      const raw = String(href || '').split('#')[0].split('?')[0].replace(/\/+$/, '');
-      const seg = raw.split('/').filter(Boolean).pop() || '';
-      return seg.replace(/\.html?$/i, '');
-    },
-
-    coverFromCard(row) {
-      const sel = this.cardCover;
-      const el = sel ? row.querySelector(sel) : row.querySelector('img');
-      const raw = this.attrOf(el, ['data-src', 'data-original', 'src']);
-      return fullSizeCover(this.abs(raw));
-    },
-
-    cards(doc, limit) {
-      const rows = doc.querySelectorAll(this.cardSelector || 'article');
-      const out = [];
-      const seen = new Set();
-      for (const row of rows) {
-        const a = this.cardLink
-          ? row.querySelector(this.cardLink)
-          : row.tagName === 'A'
-            ? row
-            : row.querySelector('a[href]');
-        const href = a && a.getAttribute('href');
-        if (!href || href.startsWith('javascript')) continue;
-        const id = this.idFromHref(href);
-        if (!id || seen.has(id)) continue;
-        let title = '';
-        if (this.cardTitle) title = this.textOf(row.querySelector(this.cardTitle));
-        if (!title) title = (a.getAttribute('title') || '').trim();
-        if (!title) {
-          const im = row.querySelector('img');
-          title = im ? String(im.getAttribute('alt') || '').trim() : '';
-        }
-        title = title.replace(/\s+/g, ' ').trim();
-        const cover = this.coverFromCard(row);
-        if (!title || !cover) continue;
-        seen.add(id);
-        out.push({id, title, cover, url: this.abs(href)});
-        if (limit && out.length >= limit) break;
-      }
-      return out;
-    },
-
-    cleanTitle(text) {
-      const t = String(text || '').replace(/\s+/g, ' ').trim();
-      if (!t) return '';
-      // dm5 / 1kkk 的 <title> 形如「海贼王漫画_1201连载中_..._极速漫画」
-      const m = /^(.*?)漫画_\d/.exec(t);
-      if (m && m[1].trim()) return m[1].trim();
-      return t
-        .replace(/\s*[-_|｜]\s*(在线漫画|免费漫画|看漫画|动漫屋|极速漫画|包子漫畫|漫画柜).*$/i, '')
-        .trim();
-    },
-
-    detailTitleOf(doc) {
-      for (const sel of splitSelectors(this.detailTitle)) {
-        if (sel === 'title') {
-          const t = this.cleanTitle(doc.title || '');
-          if (t) return t;
-          continue;
-        }
-        const el = doc.querySelector(sel);
-        const t = this.textOf(el);
-        if (t) return this.cleanTitle(t);
-      }
-      const og = doc.querySelector("meta[property='og:title']") || doc.querySelector("meta[name='og:title']");
-      const ogt = og ? this.cleanTitle(og.getAttribute('content') || '') : '';
-      return ogt || this.cleanTitle(doc.title || '');
-    },
-
-    detailCoverOf(doc) {
-      for (const sel of splitSelectors(this.detailCover)) {
-        if (sel === 'og:image') {
-          const m = doc.querySelector("meta[property='og:image']") || doc.querySelector("meta[name='og:image']");
-          const raw = m ? m.getAttribute('content') : '';
-          const u = fullSizeCover(this.abs(raw));
-          if (u) return u;
-          continue;
-        }
-        const el = doc.querySelector(sel);
-        const raw = this.attrOf(el, ['data-src', 'data-original', 'src']);
-        const u = fullSizeCover(this.abs(raw));
+  // 封面：优先锚点内部图片；否则在同层兄弟里找「未被别的锚点占用」的第一张图。
+  coverOf(a) {
+    const own = a.querySelector('img');
+    if (own) { const u = this.abs(this.imgSrc(own)); if (u) return u; }
+    let node = a.parentNode;
+    for (let i = 0; i < 3 && node && node.querySelectorAll; i++) {
+      for (const img of node.querySelectorAll('img')) {
+        let owner = img, anchor = null;
+        while (owner && owner !== node) { if (owner.tagName === 'A') { anchor = owner; break; } owner = owner.parentNode; }
+        if (anchor && anchor !== a) continue;
+        const u = this.abs(this.imgSrc(img));
         if (u) return u;
       }
-      return '';
-    },
+      node = node.parentNode;
+    }
+    return '';
+  },
 
-    syntheticChapter(id) {
-      if (!this.syntheticTpl) return null;
-      const num = (String(id).match(/(\d+)\s*$/) || [])[1] || '';
-      const href = this.syntheticTpl.replace('{id}', String(id)).replace('{num}', num);
-      if (!href) return null;
-      return {id: href, title: this.syntheticLabel || '第 1 页', url: this.abs(href)};
-    },
+  chapterOf(a) {
+    const el = (a.querySelector('.chapter, .ac-ch, .latest-chap, .chapter-item, .post-on')
+      || a.parentNode?.querySelector?.('.chapter, .ac-ch, .latest-chap, .post-on'));
+    const text = el ? Park.html.text(el) : '';
+    return text && text.length <= 48 ? text : '';
+  },
 
-    chaptersOf(doc, pageUrl, detailId) {
-      const out = [];
-      const seen = new Set();
-      const sel = String(this.chapterLink || 'a[href]').replace(/\{id\}/g, String(detailId || ''));
-      for (const a of doc.querySelectorAll(sel)) {
-        const href = a.getAttribute('href') || '';
-        if (!href || href.startsWith('javascript') || href === '#' || href.startsWith('mailto')) continue;
-        const full = this.abs(href);
-        if (!full) continue;
-        if (this.chapterSkipRe && new RegExp(this.chapterSkipRe).test(full)) continue;
-        const id = href;
-        if (seen.has(id)) continue;
-        let title = this.textOf(a);
-        if (!title) title = (a.getAttribute('title') || '').trim();
-        title = title.replace(/\s+/g, ' ').slice(0, 80);
-        if (!title) title = '第' + (out.length + 1) + '话';
-        seen.add(id);
-        out.push({id, title, url: full});
-      }
-      return out;
-    },
+  cardsLegacy(doc) {
+    const items = [], seen = new Set();
+    const rows = doc.querySelectorAll('div.page-item-detail, div.c-tabs-item__content, .manga__item, .page-listing-item, .row.c-tabs-item__content, article');
+    const scan = rows.length ? rows : doc.querySelectorAll('a[href*="/manga/"]');
+    for (const row of scan) {
+      const a = row.querySelector('h3 a, .post-title a, .h4 a, a[href*="/manga/"], a[href*="/comic/"], a[href*="/manhua/"]');
+      if (!a) continue;
+      const slug = this.slugOf(a.getAttribute('href'));
+      if (!slug || seen.has(slug)) continue;
+      const title = Park.html.text(a).trim() || a.getAttribute('title') || '';
+      const cover = this.coverIn(row);
+      if (!title || !cover) continue;
+      seen.add(slug);
+      const chapter = Park.html.text(row.querySelector('.chapter, .latest-chap, .chapter-item')).trim();
+      items.push({id: slug, title, subtitle: chapter || undefined, cover, coverAspect: 3 / 4, url: this.workUrl(slug)});
+    }
+    return items;
+  },
 
-    async feed(key, req) {
-      const page = Math.max(1, Math.floor(Number(req && req.page) || 1));
-      const url = this.listUrlFor(page);
-      const {doc} = await this.page(url);
-      const items = this.cards(doc, 60);
-      if (!items.length) throw Park.error('PARSE', '列表页没有解析到条目: ' + url);
-      return {items, page, hasNext: Boolean(this.listPagePattern)};
-    },
+  cardsGeneric(doc) {
+    const prefix = this.itemPrefix(doc);
+    if (!prefix) return [];
+    const bySlug = new Map();
+    for (const a of doc.querySelectorAll('a[href]')) {
+      const u = this.siteUrl(a.getAttribute('href'));
+      if (!u) continue;
+      const segs = u.pathname.replace(/^\/+|\/+$/g, '').split('/');
+      if (segs.length !== 2 || segs[0] !== prefix) continue;
+      let slug = '';
+      try { slug = decodeURIComponent(segs[1]); } catch (_) { slug = segs[1]; }
+      if (!slug || slug.length > 200) continue;
+      const {title, score} = this.titleOf(a);
+      const cover = this.coverOf(a);
+      const chapter = this.chapterOf(a);
+      const cur = bySlug.get(slug);
+      if (!cur) { bySlug.set(slug, {id: slug, title, score, cover, chapter}); continue; }
+      if (score > cur.score || (score === cur.score && title.length > cur.title.length)) { cur.title = title; cur.score = score; }
+      if (!cur.cover && cover) cur.cover = cover;
+      if (!cur.chapter && chapter) cur.chapter = chapter;
+    }
+    const items = [];
+    for (const x of bySlug.values()) {
+      if (!x.title || !x.cover) continue;
+      items.push({id: x.id, title: x.title, subtitle: x.chapter || undefined, cover: x.cover, coverAspect: 3 / 4, url: this.workUrl(x.id)});
+    }
+    return items;
+  },
 
-    async search(req) {
-      const keyword = String((req && req.keyword) || '').trim();
-      const page = Math.max(1, Math.floor(Number((req && req.page) || 1)));
-      const url = this.searchUrlFor(keyword);
-      if (!url) return {items: [], page, hasNext: false};
+  cards(doc) {
+    const legacy = this.cardsLegacy(doc);
+    if (legacy.length >= 8) return legacy;
+    const seen = new Set(legacy.map(x => x.id));
+    const merged = legacy.slice();
+    for (const item of this.cardsGeneric(doc)) {
+      if (seen.has(item.id)) continue;
+      seen.add(item.id);
+      merged.push(item);
+    }
+    return merged;
+  },
+
+  async listing(req, query) {
+    const page = Math.max(1, Math.floor(Number(req.page) || 1));
+    const base = this.mangaPath || '/manga/';
+    const q = query || '';
+    const tail = q ? q.replace(/^\?/, '&') : '';
+    const urls = page > 1
+      ? [this.BASE + base + 'page/' + page + '/' + q, this.BASE + '/page/' + page + '/' + q,
+         this.BASE + base + '?page=' + page + tail, this.BASE + '/?page=' + page + tail]
+      : [this.BASE + base + 'page/1/' + q, this.BASE + base + q, this.BASE + base + '?page=1' + tail];
+    let items = [];
+    for (const url of urls) {
       try {
         const {doc} = await this.page(url);
-        return {items: this.cards(doc, 40), page, hasNext: false};
-      } catch (_) {
-        return {items: [], page, hasNext: false};
+        items = this.cards(doc);
+      } catch (_) { continue; }
+      if (items.length) break;
+    }
+    return {items, page, hasNext: items.length >= 8};
+  },
+
+  async feed(key, req) {
+    if (key === 'popular') return this.listing(req, '?m_orderby=views');
+    if (key === 'new') return this.listing(req, '?m_orderby=new-manga');
+    return this.listing(req, '?m_orderby=latest');
+  },
+
+  async search(req) {
+    const keyword = String(req.keyword || '').trim();
+    if (!keyword) return {items: [], page: 1, hasNext: false};
+    const page = Math.max(1, Math.floor(Number(req.page) || 1));
+    const url = this.BASE + (page > 1 ? '/page/' + page + '/' : '/') + '?s=' + encodeURIComponent(keyword) + '&post_type=wp-manga';
+    const {doc} = await this.page(url);
+    const items = this.cards(doc);
+    return {items, page, hasNext: items.length >= 8};
+  },
+
+  // 有些主题把章节列表懒加载，详情页里 li.wp-manga-chapter 为空，需 POST ajax/chapters/。
+  async remoteChapters(url) {
+    try {
+      const res = await this.http.post(url.replace(/\/+$/, '') + '/ajax/chapters/', {
+        headers: {Referer: url, 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'},
+        body: '',
+      });
+      if (!res.ok || !res.body) return [];
+      return [...Park.html.parse(res.body).querySelectorAll('li.wp-manga-chapter a, .chapter-item a')];
+    } catch (_) { return []; }
+  },
+
+  async detail(value) {
+    const id = this.idValue(value), url = this.workUrl(id), {doc} = await this.page(url);
+    const title = (Park.html.text(doc.querySelector('.post-title h1, h1.entry-title, h1')) || '').trim()
+      || doc.querySelector('meta[property="og:title"]')?.getAttribute('content') || '';
+    if (!title) throw Park.error('NOT_FOUND', '作品不存在');
+    const cover = this.abs(doc.querySelector('.summary_image img, .tab-summary img, meta[property="og:image"]')?.getAttribute('content')
+      || doc.querySelector('.summary_image img, .tab-summary img')?.getAttribute('src'));
+    const desc = (Park.html.text(doc.querySelector('.description-summary, .summary__content, .manga-excerpt')) || '').slice(0, 800);
+    const authors = [];
+    for (const a of doc.querySelectorAll('.author-content a, .manga-authors a')) {
+      const name = Park.html.text(a).trim();
+      if (name && !authors.includes(name)) authors.push(name);
+    }
+    const genres = [];
+    for (const a of doc.querySelectorAll('.genres-content a, .wp-manga-tags-list a')) {
+      const name = Park.html.text(a).trim();
+      if (name && name.length <= 32 && !genres.some(g => g.name === name)) genres.push({name, keyword: name});
+    }
+    const anchors = [...doc.querySelectorAll('li.wp-manga-chapter a, .chapter-item a, .listing-chapters_wrap a')];
+    if (!anchors.length) anchors.push(...await this.remoteChapters(url));
+    const chapters = [];
+    for (const a of anchors) {
+      const cu = this.siteUrl(a.getAttribute('href'));
+      if (!cu) continue;
+      const cslug = decodeURIComponent(cu.pathname.replace(/\/+$/, '').split('/').pop() || '');
+      if (!cslug || chapters.some(c => c.id === cslug)) continue;
+      chapters.push({id: cslug, title: Park.html.text(a).trim() || cslug, count: 1});
+    }
+    return {
+      id, title, cover, coverAspect: 3 / 4, url, authors,
+      description: desc || undefined,
+      tags: genres.length ? [{namespace: 'genre', label: '分类', tags: genres}] : [],
+      pages: chapters.length || undefined,
+      chapters: chapters.length ? chapters : [{id: '_', title: '开始阅读', count: 1}],
+      singleChapterId: chapters.length ? undefined : '_',
+      related: this.cards(doc).filter(x => x.id !== id).slice(0, 12),
+    };
+  },
+
+  chapterUrl(value, chapterId) {
+    const id = this.idValue(value);
+    const cid = String(chapterId || '').replace(/^\/+|\/+$/g, '');
+    if (!cid || cid === '_') return this.workUrl(id);
+    if (/^https?:/.test(cid)) return cid;
+    return this.workUrl(id) + encodeURIComponent(cid) + '/';
+  },
+
+  async chapter(value, chapterId) {
+    const url = this.chapterUrl(value, chapterId);
+    const {doc} = await this.page(url);
+    const pages = [];
+    const seen = new Set();
+    for (const img of doc.querySelectorAll('div.reading-content img, .reading-content img, #chapter-content img, .entry-content img')) {
+      const u = this.abs(this.imgSrc(img));
+      if (!u || seen.has(u)) continue;
+      seen.add(u);
+      pages.push({url: u, headers: {Referer: url}});
+    }
+    if (!pages.length) {
+      for (const img of doc.querySelectorAll('img')) {
+        const u = this.abs(this.imgSrc(img));
+        if (!u || seen.has(u) || !/\.(jpe?g|png|webp|gif|avif)/i.test(u)) continue;
+        seen.add(u);
+        pages.push({url: u, headers: {Referer: url}});
       }
-    },
+    }
+    if (!pages.length) throw Park.error('PARSE', '没有解析到章节图片');
+    return {pages};
+  },
+}));
 
-    async detail(value) {
-      const id = String(value || '').trim();
-      const url = this.detailUrlFor(id);
-      const {doc} = await this.page(url);
-      const title = this.detailTitleOf(doc);
-      if (!title) throw Park.error('PARSE', '详情页没有标题: ' + url);
-      let cover = this.detailCoverOf(doc);
-      if (!cover) {
-        const first = this.cards(doc, 1)[0];
-        cover = first ? first.cover : '';
-      }
-      const chapters = this.chaptersOf(doc, url, id);
-      if (!chapters.length) {
-        const synth = this.syntheticChapter(id);
-        if (synth) chapters.push(synth);
-      }
-      const related = this.cards(doc, 12).filter((x) => x.id !== id).slice(0, 10);
-      const descEl =
-        doc.querySelector("meta[property='og:description']") ||
-        doc.querySelector("meta[name='description']");
-      const description = descEl ? String(descEl.getAttribute('content') || '').slice(0, 300) : '';
-      return {
-        id,
-        title,
-        cover,
-        coverAspect: 3 / 4,
-        url,
-        description,
-        chapters,
-        pages: chapters.length,
-        related,
-      };
-    },
-
-    htmlImages(doc) {
-      const sels = splitSelectors(this.pageSelector || 'img');
-      const attrs = splitSelectors(this.pageAttr || 'data-original,data-src,src');
-      const out = [];
-      const seen = new Set();
-      for (const sel of sels) {
-        for (const el of doc.querySelectorAll(sel)) {
-          const raw = this.attrOf(el, attrs.length ? attrs : ['src']);
-          const u = this.abs(raw);
-          if (!u || seen.has(u)) continue;
-          if (this.pageHostFilter && this.imageHosts && this.imageHosts.length) {
-            const host = (() => {
-              try {
-                return new URL(u).hostname;
-              } catch (_) {
-                return '';
-              }
-            })();
-            if (!this.imageHosts.some((h) => host === h || host.endsWith('.' + h))) continue;
-          }
-          const finalUrl = this.rewriteHost(u);
-          if (seen.has(finalUrl)) continue;
-          seen.add(finalUrl);
-          out.push(finalUrl);
-        }
-      }
-      return out;
-    },
-
-    packedImages(html) {
-      const un = unpackPacker(html) || '';
-      let arr = extractArray(un, 'newImgs');
-      if (!arr.length) arr = extractArray(un, 'chapterImages');
-      if (!arr.length) arr = extractArray(un, 'images');
-      if (!arr.length) arr = extractArray(html, 'newImgs');
-      return arr.map((u) => this.rewriteHost(this.abs(u))).filter(Boolean);
-    },
-
-    qtcmsImages(html) {
-      const m = /qTcms_S_m_murl_e\s*=\s*["']([^"']+)["']/.exec(html);
-      if (!m) return [];
-      const plain = bytesToUtf8(b64Bytes(m[1]));
-      return plain
-        .split('$qingtiandy$')
-        .map((s) => this.abs(s.trim()))
-        .filter(Boolean);
-    },
-
-    mhgImages(html) {
-      // manhuagui / tw.manhuagui：packer 解出 SMH.reader({images:[...]}) 或
-      // SMH.imgData({path:"/ps3/.../", files:["001.jpg.webp", ...]})。对象里可能有
-      // 未加引号的变量值（"status":），所以不用 JSON.parse，直接抓数组与 path。
-      const un = unpackPacker(html) || html;
-      const base = 'https://us.hamreus.com';
-      const out = [];
-      const files = extractArray(un, 'files');
-      const images = extractArray(un, 'images');
-      const pathMatch = /"path"\s*:\s*"([^"]*)"/.exec(un);
-      const dir = pathMatch ? pathMatch[1] : '';
-      const list = files.length ? files : images;
-      for (const item of list) {
-        const value = String(item || '').trim();
-        if (!value) continue;
-        if (/^https?:/i.test(value)) out.push(value);
-        else if (dir && !value.startsWith('/')) out.push(base + encodeURI(dir.replace(/\/*$/, '/') + value));
-        else out.push(base + encodeURI(value.startsWith('/') ? value : '/' + value));
-      }
-      return out;
-    },
-
-    async imagesOf(html, doc) {
-      const kind = this.pagesKind || 'html';
-      if (kind === 'packed') return this.packedImages(html);
-      if (kind === 'qtcms') return this.qtcmsImages(html);
-      if (kind === 'mhg') return this.mhgImages(html);
-      return this.htmlImages(doc);
-    },
-
-    async chapter(value, chapterId) {
-      const id = String(value || '').trim();
-      let cid = String(chapterId || '').trim();
-      let detail = null;
-      if (!cid || cid === '_') {
-        detail = await this.detail(id);
-        if (!detail.chapters || !detail.chapters.length) {
-          throw Park.error('NOT_FOUND', '详情页没有章节: ' + id);
-        }
-        cid = detail.chapters[0].id;
-      }
-      const url = this.chapterUrlFor(cid);
-      const {html, doc} = await this.page(url);
-      const urls = await this.imagesOf(html, doc);
-      if (!urls.length) throw Park.error('PARSE', '章节页没有解析到图片: ' + url);
-      const pages = urls.map((u) => (this.referer ? {url: u, headers: {referer: url}} : {url: u}));
-      return {pages};
-    },
-  })
-);
 })();
