@@ -1,0 +1,66 @@
+{
+  "name": "HentaiPark 第三方站点（自建）",
+  "apiVersion": 2,
+  "sources": [
+    {
+      "key": "coomer",
+      "name": "Coomer",
+      "version": "0.1.0",
+      "minAppVersion": "0.16.0",
+      "type": "comic",
+      "category": "other",
+      "description": "创作者公开镜像，按作者浏览作品与图集",
+      "file": "coomer.js",
+      "apiVersion": 2,
+      "sha256": "454fb0763117cd89e7b24742f095095cde63ff1af6e91b9f4c0c76fad782ebaa"
+    },
+    {
+      "key": "eighteen_av",
+      "name": "18AV",
+      "version": "0.1.0",
+      "minAppVersion": "0.16.0",
+      "type": "video",
+      "category": "jav",
+      "description": "繁中AV目录，中文字幕、无码、素人与里番；播放走应用内网页",
+      "file": "eighteen_av.js",
+      "apiVersion": 2,
+      "sha256": "261ffd76c8b78074e049c6265f53ec34ab5d545b8d755265402c48aeff424f76"
+    },
+    {
+      "key": "kemono",
+      "name": "Kemono",
+      "version": "0.1.0",
+      "minAppVersion": "0.16.0",
+      "type": "comic",
+      "category": "other",
+      "description": "创作者公开镜像，按作者浏览作品与图集",
+      "file": "kemono.js",
+      "apiVersion": 2,
+      "sha256": "8fc01309690f7d5dfc366026bc123d99d998111884b3baff67172ee1fa11fb75"
+    },
+    {
+      "key": "porntrex",
+      "name": "Porntrex",
+      "version": "0.1.0",
+      "minAppVersion": "0.16.0",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "porntrex.js",
+      "apiVersion": 2,
+      "sha256": "1553df3bbad5a1c048e20d7b9890b9333d7b98508db5a7a979ee6c2ea8d8a4af"
+    },
+    {
+      "key": "xnxx",
+      "name": "XNXX",
+      "version": "0.1.0",
+      "minAppVersion": "0.16.0",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持月度排行、热门与搜索",
+      "file": "xnxx.js",
+      "apiVersion": 2,
+      "sha256": "329845389265d49b1370cec43b6b6a4258839fa66457ab3386cfdc99ff90d9b2"
+    }
+  ]
+}
