@@ -73,7 +73,7 @@ async function audit(key) {
       if (url) {
         const probe = await head(url, {...(pages[0].headers || {})});
         out.counts.img = probe.status + ' ' + probe.type.slice(0, 20);
-        if (probe.status !== 200) throw new Error('章节图不可取 ' + probe.status);
+        if (probe.status !== 200 && probe.status !== 206) throw new Error('章节图不可取 ' + probe.status);
       }
     }
 
