@@ -66,8 +66,9 @@ const CURATED = {
     referer: false,
     searchUrl: '/search',
     searchParam: 'q',
-    domains: ['twmanga.com', 'www.twmanga.com'],
+    domains: ['twmanga.com', 'www.twmanga.com', 'twbzmg.com', 'www.twbzmg.com'],
     imageHosts: ['s1.bzcdn.net', 'static-tw.baozimh.com'],
+    pageHostRewrite: [['s1.bzcdn.net', 'static-tw.baozimh.com']],
   },
   manhuaguicom: {
     listUrl: '/list/',
@@ -81,9 +82,12 @@ const CURATED = {
     chapterLink: '#chapterList li a, #chapter-list-0 .chapter-list ul li a, .chapter-list li a',
     chapterSkipRe: '/comic/\\d+/$',
     pagesKind: 'mhg',
-    referer: false,
+    referer: true,
     searchPathTpl: '/s/%s.html',
-    domains: ['manhuagui.com', 'www.manhuagui.com'],
+    // www.manhuagui.com 对移动 UA 301 到 http://m.manhuagui.com（协议降级会被框架拦），
+    // 所以直接打 https 的 m 站。
+    base: 'https://m.manhuagui.com',
+    domains: ['manhuagui.com', 'm.manhuagui.com'],
     imageHosts: ['cf.mhgui.com', 'mhgui.com', 'hamreus.com'],
   },
   manhuaguicc: {
@@ -102,7 +106,8 @@ const CURATED = {
     pageHostFilter: true,
     referer: false,
     domains: ['manhuagui.cc', 'www.manhuagui.cc'],
-    imageHosts: ['s1.bzcdn.net', 'lain.bgm.tv'],
+    imageHosts: ['s1.bzcdn.net', 'static-tw.baozimh.com', 'lain.bgm.tv'],
+    pageHostRewrite: [['s1.bzcdn.net', 'static-tw.baozimh.com']],
   },
   dm5com: {
     listUrl: '/manhua-list-s2/',
@@ -238,7 +243,7 @@ const CURATED = {
     chapterLink: '#chapter-list-0 a, .chapter-list a, a[href*="/comic/{id}/"]',
     chapterSkipRe: '/comic/\\d+/$',
     pagesKind: 'mhg',
-    referer: false,
+    referer: true,
     searchPathTpl: '/s/%s.html',
     domains: ['manhuagui.com', 'tw.manhuagui.com'],
     imageHosts: ['cf.mhgui.com', 'mhgui.com', 'hamreus.com'],
@@ -295,6 +300,7 @@ function manifestFor(key, curated) {
     pageAttr: curated.pageAttr || 'data-src, src',
     pageHostFilter: Boolean(curated.pageHostFilter),
     referer: Boolean(curated.referer),
+    pageHostRewrite: curated.pageHostRewrite || [],
     syntheticTpl: curated.syntheticTpl || null,
     syntheticLabel: curated.syntheticLabel || null,
   };
@@ -326,7 +332,8 @@ const report = {
   skipped,
   at: new Date().toISOString(),
 };
-fs.writeFileSync(path.join(ROOT, '.probe/gen-zh-report.json'), JSON.stringify(report, null, 2));
+fs.mkdirSync(path.join(ROOT, 'sites'), {recursive: true});
+fs.writeFileSync(path.join(ROOT, 'sites/zh-comic-gen-report.json'), JSON.stringify(report, null, 2));
 console.log('生成插件 ' + written.length + ' 个: ' + written.join(', '));
 console.log('跳过 ' + skipped.length + ' 个:');
 for (const s of skipped) console.log('  - ' + s.key.padEnd(16) + ' ' + s.why);

@@ -24,7 +24,7 @@
       "description": "极速漫画 中文漫画（HTML 解析 + 章节图直链）",
       "file": "1kkkcom.js",
       "apiVersion": 2,
-      "sha256": "43b107b156e6d4d35bd1c55e445792a742585d3650b4a6abd4cd01bed6375c00"
+      "sha256": "fb1d283bb59627aa8e1f72e2776c37e17e44604d4fc969ede240101958adcf10"
     },
     {
       "key": "3asqonline",
@@ -120,7 +120,7 @@
       "description": "动漫屋 中文漫画（HTML 解析 + 章节图直链）",
       "file": "dm5com.js",
       "apiVersion": 2,
-      "sha256": "2c517c8adb7f790528d730727606a1f9a01be44ad3f0160eecaed494d050b05b"
+      "sha256": "d6f894bdee8cf33163b93a7a958ef7d18793f47ff3d17ebe1550650ef90b93de"
     },
     {
       "key": "dm9com",
@@ -132,7 +132,7 @@
       "description": "动漫屋 (dm9 镜像) 中文漫画（HTML 解析 + 章节图直链）",
       "file": "dm9com.js",
       "apiVersion": 2,
-      "sha256": "004d801099e5969fa73ff03fdbab1d7bd997357e5b0174a4130b5db92636623b"
+      "sha256": "de9024f2cc12578ab71523fbf9423463dd8769b3bc139c8e52e8cf3ec3f5be6b"
     },
     {
       "key": "eighteen_av",
@@ -180,7 +180,7 @@
       "description": "腐漫画 (BL) 中文漫画（HTML 解析 + 章节图直链）",
       "file": "fumanhuacom.js",
       "apiVersion": 2,
-      "sha256": "553febebbd77df6ba52a3be72aaa2d45dc627cedf633a17a7c737b6ca00f2a5c"
+      "sha256": "5c69476aa925a4047494ca2a2e2bd390574ec068e3fb477b00becdad4481b1bf"
     },
     {
       "key": "gayhubcom",
@@ -444,7 +444,7 @@
       "description": "mangabz 中文漫画（HTML 解析 + 章节图直链）",
       "file": "mangabzcom.js",
       "apiVersion": 2,
-      "sha256": "8dcc86d3e9f10512703129607a73412996496975ec7e9f6f8b8699cd05c9d86c"
+      "sha256": "5254de579b8cd7eea81be795c20e8d3219772ed5e7fa555530fb2ee97a139076"
     },
     {
       "key": "mangaforfreecom",
@@ -540,7 +540,7 @@
       "description": "漫画柜 (包子镜像) 中文漫画（HTML 解析 + 章节图直链）",
       "file": "manhuaguicc.js",
       "apiVersion": 2,
-      "sha256": "bc03fcd268e5422a16eddfae2d963a9a64d94116a65a6fbcbb6ddd92d85ccff4"
+      "sha256": "8e46400c95fa6b149ed9201bbc04a805996dfcc5011cbccbaa9e97129cfcab72"
     },
     {
       "key": "manhuaguicom",
@@ -552,7 +552,7 @@
       "description": "看漫画 中文漫画（HTML 解析 + 章节图直链）",
       "file": "manhuaguicom.js",
       "apiVersion": 2,
-      "sha256": "98ddb4cbce3f9bc5a2a358806e18eb56236729612c8bd329f74f1e0219cbe1a4"
+      "sha256": "0520f34af163085c9488d470bf7bdec59b27021c04b14f7c9aff73626b1115a2"
     },
     {
       "key": "manhuahotcom",
@@ -708,7 +708,7 @@
       "description": "漫画屋 中文漫画（HTML 解析 + 章节图直链）",
       "file": "mhua5com.js",
       "apiVersion": 2,
-      "sha256": "0f3222fd8ba521930c26e3d697a5c079dc213cdf1a3055c61877597d8c50b68f"
+      "sha256": "ebd978609499cefb67294fca945bb43acf8564e7ecc89904dc2c47242eeedbd2"
     },
     {
       "key": "nanomangacom",
@@ -876,7 +876,7 @@
       "description": "包子漫畫 (繁中) 中文漫画（HTML 解析 + 章节图直链）",
       "file": "twmangacom.js",
       "apiVersion": 2,
-      "sha256": "ab25ba748b471541b4c617c6f93cb8b50bd86908924afc4bd0af09b43fe7bdf9"
+      "sha256": "dc2ec42883a0e42a3d5056ae965f91da01dfe74cd5511bfa84edb71b2f53525c"
     },
     {
       "key": "twmanhuagui",
@@ -888,7 +888,7 @@
       "description": "看漫画 (台湾站) 中文漫画（HTML 解析 + 章节图直链）",
       "file": "twmanhuagui.js",
       "apiVersion": 2,
-      "sha256": "b6e9d5d12b482cb092c1ddb7c876e84ce4b295b17420e94827056de34cc36056"
+      "sha256": "6a15d83b57379282bc77fd07f3862f49e9d4cb9aefa3db526083f91916ad7d35"
     },
     {
       "key": "videosxgayscom",
@@ -936,7 +936,7 @@
       "description": "紳士漫畫 中文漫画（HTML 解析 + 章节图直链）",
       "file": "wnacgcom.js",
       "apiVersion": 2,
-      "sha256": "b43507db351a617e46d5d1e8e866c6caf2939796919edc74edb936e99e88dc1f"
+      "sha256": "f3306b0821dd063ec5eafecb7c4b752a4b434e4f1cc49e25cc7059d23269dc7d"
     },
     {
       "key": "wwwtabooporntv",
@@ -972,7 +972,7 @@
       "description": "yymanhua (mangabz 克隆) 中文漫画（HTML 解析 + 章节图直链）",
       "file": "yymanhuacom.js",
       "apiVersion": 2,
-      "sha256": "64590f8a5d7f3932b4b2c3bb949b728d49e1c374c1541452e4cae195d0d8690e"
+      "sha256": "f0a84cf6c6dc633a39dbece0075543468774eee5851d40549ad0b756eb247aa4"
     },
     {
       "key": "zbporn",

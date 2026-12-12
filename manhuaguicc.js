@@ -19,6 +19,7 @@ const CFG = {
   },
   "imageHosts": [
     "s1.bzcdn.net",
+    "static-tw.baozimh.com",
     "lain.bgm.tv"
   ],
   "listUrl": "/update",
@@ -40,6 +41,12 @@ const CFG = {
   "pageAttr": "data-src, src",
   "pageHostFilter": true,
   "referer": false,
+  "pageHostRewrite": [
+    [
+      "s1.bzcdn.net",
+      "static-tw.baozimh.com"
+    ]
+  ],
   "syntheticTpl": null,
   "syntheticLabel": null
 };
@@ -168,114 +175,157 @@ function lzFromBase64(input) {
   }
 }
 
-function readJsString(s, i) {
+function matchPair(s, open, openCh, closeCh) {
+  let depth = 0;
+  let quote = '';
+  for (let i = open; i < s.length; i++) {
+    const c = s[i];
+    if (quote) {
+      if (c === '\\') { i++; continue; }
+      if (c === quote) quote = '';
+      continue;
+    }
+    if (c === "'" || c === '"') { quote = c; continue; }
+    if (c === openCh) depth++;
+    else if (c === closeCh) { depth--; if (!depth) return i; }
+  }
+  return -1;
+}
+
+function splitTop(s) {
+  const out = [];
+  let depth = 0;
+  let quote = '';
+  let buf = '';
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (quote) {
+      buf += c;
+      if (c === '\\') { buf += s[++i] === undefined ? '' : s[i]; continue; }
+      if (c === quote) quote = '';
+      continue;
+    }
+    if (c === "'" || c === '"') { quote = c; buf += c; continue; }
+    if ('([{'.indexOf(c) >= 0) { depth++; buf += c; continue; }
+    if (')]}'.indexOf(c) >= 0) { depth--; buf += c; continue; }
+    if (c === ',' && depth === 0) { out.push(buf); buf = ''; continue; }
+    buf += c;
+  }
+  if (buf.trim()) out.push(buf);
+  return out;
+}
+
+// 反解 packer 字符串字面量里的 \xNN / \uNNNN / 引号转义。
+function decodeJsEscapes(raw) {
+  let out = '';
+  for (let i = 0; i < raw.length; i++) {
+    const c = raw[i];
+    if (c !== '\\') { out += c; continue; }
+    const n = raw[++i];
+    if (n === 'x') { out += String.fromCharCode(parseInt(raw.slice(i + 1, i + 3), 16)); i += 2; }
+    else if (n === 'u') { out += String.fromCharCode(parseInt(raw.slice(i + 1, i + 5), 16)); i += 4; }
+    else if (n === 'n') out += '\n';
+    else if (n === 't') out += '\t';
+    else if (n === 'r') out += '\r';
+    else if (n === '\n') { /* 续行 */ }
+    else if (n !== undefined) out += n;
+  }
+  return out;
+}
+
+function readStringAt(s, i) {
   const q = s[i];
   if (q !== "'" && q !== '"') return null;
-  let out = '';
+  let raw = '';
   i++;
   while (i < s.length) {
     const c = s[i];
-    if (c === '\\') {
-      const n = s[i + 1];
-      if (n === 'x') {
-        out += String.fromCharCode(parseInt(s.substr(i + 2, 2), 16));
-        i += 4;
-        continue;
-      }
-      if (n === 'u') {
-        out += String.fromCharCode(parseInt(s.substr(i + 2, 4), 16));
-        i += 6;
-        continue;
-      }
-      const map = {n: '\n', r: '\r', t: '\t', b: '\b', f: '\f', v: '\v', '0': '\0'};
-      out += map[n] !== undefined ? map[n] : n;
-      i += 2;
-      continue;
-    }
-    if (c === q) return {value: out, next: i + 1};
-    out += c;
+    if (c === '\\') { raw += c + s[i + 1]; i += 2; continue; }
+    if (c === q) return {value: decodeJsEscapes(raw), next: i + 1};
+    raw += c;
     i++;
   }
   return null;
 }
 
-// Dean Edwards packer，纯解析不 eval。词典可能是 '|' 分隔明文，也可能是 base64+LZ。
+// Dean Edwards packer（dm5/mangabz/1kkk/manhuagui 都用它；调用名可能是 eval、
+// window["\x65\x76\x61\x6c"] 或 .g()，所以只锚 function(p,a,c,k,e,...) 并做括号配对。
 function unpackPacker(src) {
-  const at = String(src || '').indexOf('eval(function(p,a,c,k,e,d)');
+  const s = String(src || '');
+  const at = s.indexOf('function(p,a,c,k,e,');
   if (at < 0) return null;
-  const bodyEnd = src.indexOf('}(', at);
+  const paramsEnd = matchPair(s, s.indexOf('(', at), '(', ')');
+  if (paramsEnd < 0) return null;
+  const bodyEnd = matchPair(s, s.indexOf('{', paramsEnd), '{', '}');
   if (bodyEnd < 0) return null;
-  let i = bodyEnd + 2;
-  const p = readJsString(src, i);
-  if (!p) return null;
-  i = p.next;
-  const skip = () => {
-    while (src[i] === ',' || src[i] === ' ') i++;
-  };
-  skip();
-  let j = i;
-  while (/[0-9]/.test(src[j])) j++;
-  const a = parseInt(src.slice(i, j), 10);
-  i = j;
-  skip();
-  j = i;
-  while (/[0-9]/.test(src[j])) j++;
-  const c = parseInt(src.slice(i, j), 10);
-  i = j;
-  skip();
-  const k = readJsString(src, i);
-  if (!k) return null;
-  let keys = k.value.split('|');
-  if (keys.length === 1 && /^[A-Za-z0-9+/=]{16,}$/.test(k.value)) {
-    const plain = bytesToUtf8(b64Bytes(k.value));
-    if (plain.indexOf('|') >= 0) keys = plain.split('|');
-    else {
-      const lz = lzFromBase64(k.value);
-      if (lz && lz.indexOf('|') >= 0) keys = lz.split('|');
+  const argsOpen = s.indexOf('(', bodyEnd);
+  if (argsOpen < 0) return null;
+  const argsEnd = matchPair(s, argsOpen, '(', ')');
+  if (argsEnd < 0) return null;
+  const args = splitTop(s.slice(argsOpen + 1, argsEnd));
+  if (args.length < 4) return null;
+  const payload = readStringAt(args[0].trim(), 0);
+  const base = parseInt(args[1], 10);
+  const count = parseInt(args[2], 10);
+  const kStr = readStringAt(args[3].trim(), 0);
+  if (!payload || !base || !count || !kStr) return null;
+  // 词典有三种形态：明文 'a|b|c'、base64(LZ-string)、base64(UTF-16)。以「条目数 == count」判定，
+  // 否则 base64 二进制里偶然出现的 0x7C 会被误当作分隔符。
+  let keys = kStr.value.split('|');
+  let bestScore = keys.length === count ? 3 : keys.length > 1 ? 1 : 0;
+  if (/^[A-Za-z0-9+/=]{16,}$/.test(kStr.value)) {
+    const candidates = [bytesToUtf8(b64Bytes(kStr.value)), lzFromBase64(kStr.value)];
+    for (const text of candidates) {
+      if (!text) continue;
+      const arr = text.split('|');
+      const score = arr.length === count ? 3 : arr.length > 1 ? 1 : 0;
+      if (score > bestScore) { bestScore = score; keys = arr; }
     }
   }
-  const e = (n) => (n < a ? '' : e(Math.floor(n / a))) + ((n = n % a) > 35 ? String.fromCharCode(n + 29) : n.toString(36));
-  let out = p.value;
-  for (let n = c - 1; n >= 0; n--) {
-    if (keys[n]) out = out.split(e(n)).join(keys[n]);
-  }
-  return out;
+  const alpha = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ+/';
+  const indexOf = (word) => {
+    let n = 0;
+    for (const ch of word) {
+      const v = alpha.indexOf(ch);
+      if (v < 0) return -1;
+      n = n * base + v;
+    }
+    return n;
+  };
+  // 只有 c<count 且词典有值才替换；payload 里的数字（如 cid/key）必须原样保留。
+  return payload.value.replace(/[0-9A-Za-z]+/g, (w) => {
+    const n = indexOf(w);
+    if (n < 0 || n >= count) return w;
+    const word = keys[n];
+    return word === undefined ? w : word;
+  });
 }
 
+// 从解包文本里取 URL 数组（newImgs / chapterImages / images），单双引号都吃。
 function extractArray(text, name) {
-  if (!text) return [];
-  const re = new RegExp('(?:var\\s+)?' + name + '\\s*=\\s*\\[([\\s\\S]*?)\\]');
-  const m = re.exec(text);
-  if (!m) return [];
-  const out = [];
-  const reStr = /'([^']*)'|"([^"]*)"/g;
-  let x;
-  while ((x = reStr.exec(m[1]))) out.push(x[1] !== undefined ? x[1] : x[2]);
-  return out;
+  const s = String(text || '');
+  const re = new RegExp('(?:^|[^\\w$])\\b' + name + '\\b[\"\']?\\s*[:=]\\s*\\[', 'g');
+  let m;
+  while ((m = re.exec(s))) {
+    const open = s.indexOf('[', m.index);
+    const close = matchPair(s, open, '[', ']');
+    if (close < 0) continue;
+    const body = s.slice(open + 1, close);
+    const out = [];
+    const qre = /'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"/g;
+    let q;
+    while ((q = qre.exec(body))) out.push(decodeJsEscapes(q[1] !== undefined ? q[1] : q[2]));
+    if (out.length) return out;
+  }
+  return [];
 }
 
 function balancedObject(text, openIdx) {
-  if (openIdx < 0) return null;
-  let depth = 0;
-  let q = '';
-  for (let i = openIdx; i < text.length; i++) {
-    const c = text[i];
-    if (q) {
-      if (c === '\\') i++;
-      else if (c === q) q = '';
-      continue;
-    }
-    if (c === '"' || c === "'") {
-      q = c;
-      continue;
-    }
-    if (c === '{') depth++;
-    else if (c === '}') {
-      depth--;
-      if (depth === 0) return text.slice(openIdx, i + 1);
-    }
-  }
-  return null;
+  const s = String(text || '');
+  if (openIdx < 0 || s[openIdx] !== '{') return null;
+  const end = matchPair(s, openIdx, '{', '}');
+  if (end < 0) return null;
+  return s.slice(openIdx, end + 1);
 }
 
 function splitSelectors(sel) {
@@ -304,6 +354,26 @@ Park.register(
 
     siteUrl(value) {
       return Park.url.site(this, value);
+    },
+
+    // 图床镜像改写：CFG.pageHostRewrite = [['s1.bzcdn.net','static-tw.baozimh.com'], ...]。
+    // bzcdn 的 s1 会 302 到 per-DC 边缘，该边缘在部分网络被墙；static-tw 同路径可直接取图。
+    rewriteHost(u) {
+      const list = this.pageHostRewrite || [];
+      for (const pair of list) {
+        if (!Array.isArray(pair) || pair.length < 2) continue;
+        const from = String(pair[0] || '').toLowerCase();
+        const to = String(pair[1] || '');
+        if (!from || !to) continue;
+        try {
+          const url = new URL(u);
+          if (url.hostname.toLowerCase() === from || url.hostname.toLowerCase().endsWith('.' + from)) {
+            url.hostname = to;
+            return url.toString();
+          }
+        } catch (_) { /* 相对地址忽略 */ }
+      }
+      return u;
     },
 
     abs(raw) {
@@ -590,8 +660,10 @@ Park.register(
             })();
             if (!this.imageHosts.some((h) => host === h || host.endsWith('.' + h))) continue;
           }
-          seen.add(u);
-          out.push(u);
+          const finalUrl = this.rewriteHost(u);
+          if (seen.has(finalUrl)) continue;
+          seen.add(finalUrl);
+          out.push(finalUrl);
         }
       }
       return out;
@@ -603,7 +675,7 @@ Park.register(
       if (!arr.length) arr = extractArray(un, 'chapterImages');
       if (!arr.length) arr = extractArray(un, 'images');
       if (!arr.length) arr = extractArray(html, 'newImgs');
-      return arr.map((u) => this.abs(u)).filter(Boolean);
+      return arr.map((u) => this.rewriteHost(this.abs(u))).filter(Boolean);
     },
 
     qtcmsImages(html) {
@@ -617,32 +689,25 @@ Park.register(
     },
 
     mhgImages(html) {
+      // manhuagui / tw.manhuagui：packer 解出 SMH.reader({images:[...]}) 或
+      // SMH.imgData({path:"/ps3/.../", files:["001.jpg.webp", ...]})。对象里可能有
+      // 未加引号的变量值（"status":），所以不用 JSON.parse，直接抓数组与 path。
       const un = unpackPacker(html) || html;
-      const at = un.indexOf('SMH.reader(');
-      const at2 = un.indexOf('SMH.imgData(');
-      const useReader = at >= 0 && (at2 < 0 || at < at2);
-      const idx = useReader ? at : at2;
-      if (idx < 0) return [];
-      const brace = un.indexOf('{', idx);
-      const body = balancedObject(un, brace);
-      if (!body) return [];
-      let data;
-      try {
-        data = JSON.parse(body);
-      } catch (_) {
-        return [];
-      }
       const base = 'https://us.hamreus.com';
-      const sl = data.sl || {};
-      const qs = sl && sl.e !== undefined ? '?e=' + sl.e + '&m=' + encodeURIComponent(String(sl.m || '')) : '';
-      if (Array.isArray(data.images) && data.images.length) {
-        return data.images.map((p) => base + (String(p).startsWith('/') ? p : '/' + p) + qs);
+      const out = [];
+      const files = extractArray(un, 'files');
+      const images = extractArray(un, 'images');
+      const pathMatch = /"path"\s*:\s*"([^"]*)"/.exec(un);
+      const dir = pathMatch ? pathMatch[1] : '';
+      const list = files.length ? files : images;
+      for (const item of list) {
+        const value = String(item || '').trim();
+        if (!value) continue;
+        if (/^https?:/i.test(value)) out.push(value);
+        else if (dir && !value.startsWith('/')) out.push(base + encodeURI(dir.replace(/\/*$/, '/') + value));
+        else out.push(base + encodeURI(value.startsWith('/') ? value : '/' + value));
       }
-      if (Array.isArray(data.files) && data.files.length) {
-        const dir = String(data.path || '');
-        return data.files.map((f) => base + encodeURI(dir.replace(/\/*$/, '/') + f) + qs);
-      }
-      return [];
+      return out;
     },
 
     async imagesOf(html, doc) {
