@@ -8,7 +8,7 @@ const CFG = {
   "description": "综合成人视频，支持最新、热门与搜索",
   "domains": [
     "gayxnow.com",
-    "crittereasilyhangover.com"
+    "cdn.tsyndicate.com"
   ],
   "BASE": "https://gayxnow.com",
   "imageHeaders": {

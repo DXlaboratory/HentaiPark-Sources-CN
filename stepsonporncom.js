@@ -1,21 +1,21 @@
 (function () {
 const CFG = {
-  "key": "porno24to",
-  "name": "Porno24",
+  "key": "stepsonporncom",
+  "name": "StepSon & StepMom Free Porn Videos",
   "language": "en",
   "color": "#1E88E5",
-  "homepage": "https://porno24.to",
+  "homepage": "https://stepsonporn.com",
   "description": "综合成人视频，支持最新、热门与搜索",
   "domains": [
-    "porno24.to"
+    "stepsonporn.com"
   ],
-  "BASE": "https://porno24.to",
+  "BASE": "https://stepsonporn.com",
   "imageHeaders": {
-    "Referer": "https://porno24.to/"
+    "Referer": "https://stepsonporn.com/"
   },
   "media": {
     "mode": "native",
-    "origin": "https://porno24.to",
+    "origin": "https://stepsonporn.com",
     "scope": "session"
   },
   "cardPath": "/video/",
@@ -25,7 +25,7 @@ const CFG = {
   "searchMode": "path",
   "trailing": false,
   "linkPatterns": [
-    "porno24\\.to/video/(\\d{1,9})/([^/?#]+)"
+    "stepsonporn\\.com/video/(\\d{1,9})/([^/?#]+)"
   ],
   "idPattern": "^\\d{1,9}/[A-Za-z0-9_-]{1,240}$"
 };

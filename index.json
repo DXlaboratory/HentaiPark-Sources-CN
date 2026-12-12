@@ -15,6 +15,18 @@
       "sha256": "65c1b09d2d08643bbc8ea3d4c87849565a4a59f2d07eb6fac7f82dd5e1d907cc"
     },
     {
+      "key": "3asqonline",
+      "name": "مانجا العاشق",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "3asqonline.js",
+      "apiVersion": 2,
+      "sha256": "ab75b99484ff805ab48f25ecae3b027d867b1fec40c21fbe35f0bce867364314"
+    },
+    {
       "key": "allporncomicio",
       "name": "Allporncomic | Top Trending Porn comics",
       "version": "0.1.0",
@@ -25,6 +37,18 @@
       "file": "allporncomicio.js",
       "apiVersion": 2,
       "sha256": "65823bfd0bfc73af645c224c30f67a929edf33cd6c9be166ec482cd902750312"
+    },
+    {
+      "key": "allsexxxx",
+      "name": "XXX Tube: All about sex. Hardcore HD porn movies | AllSex.xx",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "allsexxxx.js",
+      "apiVersion": 2,
+      "sha256": "f31e646613c1e74e9c23ac5ac4babc46845abe7aa858a0b28732b1c84950a4e5"
     },
     {
       "key": "arabmanhwacom",
@@ -87,6 +111,18 @@
       "sha256": "3519e06c9f018816827b342bcf26a307a3c861b533b2c286121a1c73d4525154"
     },
     {
+      "key": "fapgoatcom",
+      "name": "FapGoat",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "fapgoatcom.js",
+      "apiVersion": 2,
+      "sha256": "b6d2f6ea05113ec90db505d663acee631640c61ca02ac1d1d96bbf67b69737fd"
+    },
+    {
       "key": "fapleakcom",
       "name": "FAP LEAK",
       "version": "0.1.0",
@@ -120,7 +156,31 @@
       "description": "综合成人视频，支持最新、热门与搜索",
       "file": "gayxnowcom.js",
       "apiVersion": 2,
-      "sha256": "b1408bf4e307f9c36e3f30822b5fb8449880d0e30b8d96316f68e739114dc52e"
+      "sha256": "56770bebece44cf9fae1887aaca7d8879b320e269ffb9cfb30785d8f08de6998"
+    },
+    {
+      "key": "gdscanscom",
+      "name": "GD Scans",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "gdscanscom.js",
+      "apiVersion": 2,
+      "sha256": "c3a3bbfa932b9e3014217eb434c56c5c021c2ae5ca46f9a0516b25dda74f95f8"
+    },
+    {
+      "key": "hdporncomicio",
+      "name": "Just another WordPress site",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "hdporncomicio.js",
+      "apiVersion": 2,
+      "sha256": "dd354e97d33a25703e2fb91b705791f70fc1432702b90a6f2683b3e00ba60eba"
     },
     {
       "key": "hdporncomicnet",
@@ -133,6 +193,66 @@
       "file": "hdporncomicnet.js",
       "apiVersion": 2,
       "sha256": "7ba5aa7b03dbba7348f88b4109546ac1b722567af0e84abfb5b5e4163af585af"
+    },
+    {
+      "key": "hentai1io",
+      "name": "Read Webtoon 18+Online : Manga1",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "hentai1io.js",
+      "apiVersion": 2,
+      "sha256": "19cd5a9943370e9bc7880abba438d4d13fa43c189593cc62123b3cc1815779fe"
+    },
+    {
+      "key": "hentaihighcom",
+      "name": "hentaihigh.com",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "hentaihighcom.js",
+      "apiVersion": 2,
+      "sha256": "2278894d597bddc466a7f5615d14a0e6fa17a78d056cabcfb11da0be0a7b1c94"
+    },
+    {
+      "key": "hentaioriginescom",
+      "name": "Hentai Origines",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "hentaioriginescom.js",
+      "apiVersion": 2,
+      "sha256": "05229b1eec895529a807b710e284ed0be3dbee32c638c66eecf41d578622e50e"
+    },
+    {
+      "key": "hentaixcomiccom",
+      "name": "HentaiXComic - Hentai Comic - Adult Cartoon - Parody Porn - Adult Comics",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "hentaixcomiccom.js",
+      "apiVersion": 2,
+      "sha256": "f04b7f43725dae8e1d734ef0d1fc8c09b943181bc070c30ed2450c4bd5c5c7a7"
+    },
+    {
+      "key": "hentaixyuricom",
+      "name": "HentaiXYuri - Yuri Hentai Manga - Lesbian Hentai - Hentai Comic - Adult Comics",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "hentaixyuricom.js",
+      "apiVersion": 2,
+      "sha256": "51e64b125461357586f4c5fa8860ee1e062571a7dca84154e3ce5e7f238c7210"
     },
     {
       "key": "hindimanhwacom",
@@ -157,6 +277,18 @@
       "file": "hollywoodwhorescom.js",
       "apiVersion": 2,
       "sha256": "026a3a69aef3bc3f88e6803ff288c498c149877993d44b18a7d7eacebaa5f4eb"
+    },
+    {
+      "key": "javmovcom",
+      "name": "JavMov",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "javmovcom.js",
+      "apiVersion": 2,
+      "sha256": "9928d5474e763b8b71f19dcc7963da7f2e0f97a18e2d163a947e4c5f44e02cda"
     },
     {
       "key": "jojolionmangacom",
@@ -193,6 +325,18 @@
       "file": "ksgroupscanscom.js",
       "apiVersion": 2,
       "sha256": "05c9cfb79dfdbac70961720a564e6d35d1cd94d91aa52525f2d9129911c49c3a"
+    },
+    {
+      "key": "kuroimangasite",
+      "name": "Kuroi Manga",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "kuroimangasite.js",
+      "apiVersion": 2,
+      "sha256": "6b330558438b37f8e03b33314df15e968b1946fcffb59c350044819412531597"
     },
     {
       "key": "lofimangacom",
@@ -351,6 +495,18 @@
       "sha256": "df8179e2b9c4c83a407e1cceb4d85da17a28e122a47ad61fe63c07961f3bf217"
     },
     {
+      "key": "manhuanovaorg",
+      "name": "MangaReads",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "manhuanovaorg.js",
+      "apiVersion": 2,
+      "sha256": "fd187452e0b709f1f30b200939498d33b4c964c0330d96c5d9fbf7f01ddd70d6"
+    },
+    {
       "key": "manhuapluscom",
       "name": "Home - ManhuaPlus",
       "version": "0.1.0",
@@ -361,6 +517,30 @@
       "file": "manhuapluscom.js",
       "apiVersion": 2,
       "sha256": "3d591b680efc2819331d7f9ddaf17eb3c2bc245ae6be1ad9148e39eb88893dfa"
+    },
+    {
+      "key": "manhuausinfo",
+      "name": "ManhuaUS",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "manhuausinfo.js",
+      "apiVersion": 2,
+      "sha256": "b6e586ede816c542627794af25c51e315096b39a087baaedc18281c4c3c8310e"
+    },
+    {
+      "key": "manhwa18fun",
+      "name": "manhwa18.fun",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "manhwa18fun.js",
+      "apiVersion": 2,
+      "sha256": "49c47bf72c7bf22eb19c252362bf40774a4ed52801022d05b8b595e5413e5e8b"
     },
     {
       "key": "manhwaclubnet",
@@ -397,6 +577,18 @@
       "file": "manhwalatinoorg.js",
       "apiVersion": 2,
       "sha256": "e4a03720013fcbd4f6dc1874e246989e4a9e85a4ef765f5a34cd4d447a2c3e50"
+    },
+    {
+      "key": "manhwanexcom",
+      "name": "ManhwaNex",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "manhwanexcom.js",
+      "apiVersion": 2,
+      "sha256": "7991a6514b846a769ca3fabbf7b956b740fedc4220aebc246e3b3a53dc62eab9"
     },
     {
       "key": "merlinmangacom",
@@ -495,18 +687,6 @@
       "sha256": "b6b442e20723848a7771fbbc67cc2ebe0825b3020056b79e0e0b58e4c04529e3"
     },
     {
-      "key": "porno24to",
-      "name": "Porno24",
-      "version": "0.1.0",
-      "minAppVersion": "0.15.6",
-      "type": "video",
-      "category": "adult",
-      "description": "综合成人视频，支持最新、热门与搜索",
-      "file": "porno24to.js",
-      "apiVersion": 2,
-      "sha256": "743b09dfd4ed0bef69d813851cecf64d74a326e8b0a1f05903810f836cbf5ab0"
-    },
-    {
       "key": "rubycomicsnet",
       "name": "Ruby Comics",
       "version": "0.1.0",
@@ -531,6 +711,54 @@
       "sha256": "538c3fd13619c6f7dbb4f897a90194311d6184032833388b779e3aa29f3e03e1"
     },
     {
+      "key": "shooshtimecom",
+      "name": "Best Free Porn Tube Site for HD Adult Videos & More - Shoosh",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "shooshtimecom.js",
+      "apiVersion": 2,
+      "sha256": "1042e7df16214ae02bc99846431291b57eaa5be9efb6be7489fd80cb4a5629f7"
+    },
+    {
+      "key": "stepsonporncom",
+      "name": "StepSon & StepMom Free Porn Videos",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "stepsonporncom.js",
+      "apiVersion": 2,
+      "sha256": "10627305ff93aaea98bfcf6ab283e98c12af29158c89adbb46ebadc3e5997d1e"
+    },
+    {
+      "key": "tentaclesblnet",
+      "name": "Tenacles BL",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "tentaclesblnet.js",
+      "apiVersion": 2,
+      "sha256": "bd08b6851d44a881d8a7d0d5ff29508a6c51329c8e679f5073f9186c1e67f043"
+    },
+    {
+      "key": "trmangaokucom",
+      "name": "Türkçe Webtoon Oku | Manga Oku &#8211; Ücretsiz Türkçe Manga Oku &#8211; Webtoon Oku",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "doujin",
+      "description": "在线漫画，支持最新、热门与搜索",
+      "file": "trmangaokucom.js",
+      "apiVersion": 2,
+      "sha256": "4bd049df6ceda111536bc7a9340fab0b0a4512d2ce6900e3e565dec45b5fb1d3"
+    },
+    {
       "key": "videosxgayscom",
       "name": "Porno gay gratuit",
       "version": "0.1.0",
@@ -540,7 +768,7 @@
       "description": "综合成人视频，支持最新、热门与搜索",
       "file": "videosxgayscom.js",
       "apiVersion": 2,
-      "sha256": "d055c6f2856e6714e28d150f349b89cd8a22342b1e85053ecc72d85779c703bf"
+      "sha256": "8785a5322bd3af2ca9fa273039d53e22ab0b3dfbe7404b870d7afe537512abac"
     },
     {
       "key": "viralxxxporncom",
@@ -567,6 +795,18 @@
       "sha256": "b823b75b33ae906a55fa9c82db32c8f2f6010ba9a4efdcdfe19bfc687409a41b"
     },
     {
+      "key": "wwwtabooporntv",
+      "name": "Taboo Porn Tube | Free Taboo Tube Porn Videos",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "wwwtabooporntv.js",
+      "apiVersion": 2,
+      "sha256": "b5df9db042cb79f0705ed7cf882da2cab0d38fe45ba560d0199c0b3949ad5c05"
+    },
+    {
       "key": "xpeecom",
       "name": "Welcome to xpee. Scat videos, Panty poop,girls pooping and p",
       "version": "0.1.0",
@@ -589,6 +829,18 @@
       "file": "zbporn.js",
       "apiVersion": 2,
       "sha256": "17875d1f0d389e58a1a39bf27a56893d0f819cf2c4f695231d27ddcb6aa31c70"
+    },
+    {
+      "key": "zbporntv",
+      "name": "Free Porn Tube - Every day fresh XXX sex videos - ZB Porn",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "zbporntv.js",
+      "apiVersion": 2,
+      "sha256": "707eb1af8cc2152242aae59729508738132a09ae266b634f4a435aae8165e694"
     }
   ]
 }
