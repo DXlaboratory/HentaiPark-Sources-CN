@@ -8,7 +8,9 @@ const APP = process.env.PARK_APP || path.resolve(ROOT, '..', 'Hentai-Park-main')
 const REPO_NAME = process.env.PARK_REPO_NAME || 'HentaiPark 第三方站点（自建）';
 
 const host = await import(new URL('file://' + path.join(APP, 'tools/source-runner/host.mjs')).href);
-const FILES = fs.readdirSync(ROOT).filter(n => n.endsWith('.js') && !n.includes(path.sep));
+const PASS = path.join(ROOT, 'sites', 'pass-all.txt');
+const ALLOW = fs.existsSync(PASS) ? new Set(fs.readFileSync(PASS, 'utf8').split(/\s+/).filter(Boolean)) : null;
+const FILES = fs.readdirSync(ROOT).filter(n => n.endsWith('.js') && !n.includes(path.sep) && (!ALLOW || ALLOW.has(n.slice(0, -3))));
 const stamp = '__ext_index.js';
 const sources = [];
 
