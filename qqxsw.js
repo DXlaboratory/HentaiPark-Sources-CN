@@ -114,6 +114,17 @@ Park.register(Object.assign({}, CFG, {
 
   detailPath(id) { return this.fill(CFG.detail.path, {id}); },
 
+  textSelectors() {
+    // 硬规则：这 7 个必须依次尝试；取文本最长者。后面追加站点评测出的补充容器。
+    const base = ['#content', '#chaptercontent', '#booktxt', '.read-content', '.content', '#htmlContent', 'article'];
+    const extra = ['.read_chapterDetail', '#nr1', '#txt', '.showtxt', '.text', '#booktext', '.neirong', '#article', '.article-content', '#booktxt'];
+    const out = [];
+    for (const sel of base.concat(extra, CFG.text.sel || [])) {
+      if (sel && out.indexOf(sel) < 0) out.push(sel);
+    }
+    return out;
+  },
+
   async page(url) {
     if (!this.siteUrl(url)) throw Park.error('CONFIG', '页面地址无效');
     const res = await this.http.get(url);
@@ -175,7 +186,7 @@ Park.register(Object.assign({}, CFG, {
       const title = (Park.html.text(a).trim() || a.getAttribute('title') || '').replace(/\s+/g, ' ');
       if (!title || title.length < 2 || title.length > 120) continue;
       const cover = this.coverFor(a);
-      if (!cover) continue;
+      if (!cover && CFG.list.coverFrom !== 'detail') continue;
       seen.add(id);
       items.push({id, title, cover, coverAspect: 3 / 4, url: this.BASE + this.detailPath(id)});
       if (items.length >= 60) break;
@@ -188,7 +199,22 @@ Park.register(Object.assign({}, CFG, {
     const tpl = page > 1 ? (CFG.list.page || CFG.list.path) : CFG.list.path;
     const url = this.BASE + this.fill(tpl, {p: page});
     const {doc} = await this.page(url);
-    const items = this.cards(doc);
+    let items = this.cards(doc);
+    if (CFG.list.coverFrom === 'detail' && items.length) {
+      items = items.slice(0, 48);
+      const need = Math.min(items.length, Number(CFG.list.coverHydrate) || 10);
+      let got = 0;
+      for (let i = 0; i < items.length && got < need && i < need + 8; i++) {
+        const it = items[i];
+        if (it.cover) { got += 1; continue; }
+        try {
+          const d = await this.page(this.BASE + this.detailPath(it.id));
+          const c = this.abs(this.meta(d.doc, 'og:image')) || this.imgIn(d.doc.querySelector('h1')?.parentElement || d.doc);
+          if (c) { it.cover = c; got += 1; }
+        } catch (_) { /* 单个详情失败不影响列表 */ }
+      }
+      items = items.filter(x => x.cover);
+    }
     return {items, page, hasNext: items.length > 0 && page < (CFG.list.maxPage || 30)};
   },
 
@@ -346,15 +372,18 @@ Park.register(Object.assign({}, CFG, {
     const {doc} = await this.page(url);
     const node = (() => {
       let best = null, bestLen = 0;
-      for (const sel of (CFG.text.sel || [])) {
+      for (const sel of this.textSelectors()) {
         let nodes;
         try { nodes = doc.querySelectorAll(sel); } catch (_) { continue; }
-        for (const n of nodes) { const len = (Park.html.text(n) || '').length; if (len > bestLen) { best = n; bestLen = len; } }
-        if (bestLen > 400) break;
+        for (const n of nodes) {
+          const len = (Park.html.text(n) || '').length;
+          if (len > bestLen) { best = n; bestLen = len; }
+        }
       }
       return best;
     })();
     if (!node) throw Park.error('PARSE', '正文容器未找到');
+    if ((Park.html.text(node) || '').length < 200) throw Park.error('PARSE', '正文过短');
     let paragraphs = [];
     if (Park.html.paragraphs) paragraphs = Park.html.paragraphs(node) || [];
     if (!paragraphs.length) paragraphs = String(Park.html.text(node) || '').split(/\n+/);

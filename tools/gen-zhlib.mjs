@@ -138,7 +138,7 @@ def cards(html, base, cfg):
             if keep_img(u, cfg):
                 cover = u
                 break
-        if not cover:
+        if not cover and (lst.get('coverFrom') != 'detail'):
             continue
         seen.add(wid)
         out.append({'id': wid, 'title': title, 'cover': cover, 'url': url})
@@ -155,6 +155,21 @@ def div_block(html, sel):
     else:
         mm = re.match(r'([a-z0-9]+)([#.].+)$', sel, re.I)
         if not mm:
+            if re.fullmatch(r'[a-z0-9]+', sel or '', re.I):
+                mm2 = re.search(r'<%s\b[^>]*>' % re.escape(sel), html, re.I)
+                if not mm2:
+                    return ''
+                tag = sel.lower()
+                i = mm2.start()
+                depth = 0
+                for t in re.finditer(r'<(/?)%s\b' % tag, html[i:], re.I):
+                    if t.group(1):
+                        depth -= 1
+                        if depth == 0:
+                            return html[i:i + t.end() + 2]
+                    else:
+                        depth += 1
+                return html[i:i + 40000]
             return ''
         tag, rest = mm.group(1), mm.group(2)
         if rest.startswith('#'):
@@ -176,6 +191,16 @@ def div_block(html, sel):
             depth += 1
     return html[m.start():m.start() + 40000]
 
+TEXT_BASE = ['#content', '#chaptercontent', '#booktxt', '.read-content', '.content', '#htmlContent', 'article']
+TEXT_EXTRA = ['.read_chapterDetail', '#nr1', '#txt', '.showtxt', '.text', '#booktext', '.neirong', '#article', '.article-content', '#booktxt']
+
+def text_sels(cfg):
+    out = []
+    for sel in TEXT_BASE + TEXT_EXTRA + list((cfg.get('text') or {}).get('sel') or []):
+        if sel and sel not in out:
+            out.append(sel)
+    return out
+
 def best_text(html, sels):
     best, blen = '', 0
     for sel in sels or []:
@@ -185,8 +210,6 @@ def best_text(html, sels):
         t = text_of(blk)
         if len(t) > blen:
             best, blen = t, len(t)
-        if blen > 400:
-            break
     return best
 
 def paragraphs(raw, noise):
@@ -239,6 +262,33 @@ def probe(cfg):
         ev['why'] = 'home %s' % st
         return ev
     items = cards(html, origin, cfg)
+    if (cfg.get('list') or {}).get('coverFrom') == 'detail' and items:
+        dpl0 = (cfg.get('detail') or {}).get('path') or '/{id}/'
+        need = int((cfg.get('list') or {}).get('coverHydrate') or 10)
+        got = 0
+        for it in items[:need + 8]:
+            if got >= need:
+                break
+            if it.get('cover'):
+                got += 1
+                continue
+            try:
+                _, _, _, hd0 = fetch(base + fill(dpl0, {'id': it['id']}), origin + '/')
+            except Exception:
+                continue
+            img = ''
+            for mm0 in re.finditer(r'<meta\b[^>]*>', hd0 or '', re.I):
+                tag = mm0.group(0)
+                if not re.search(r'''(?:property|name)\s*=\s*['"]og:image['"]''', tag, re.I):
+                    continue
+                cm = re.search(r'''content\s*=\s*(['"])(.*?)\1''', tag, re.I | re.S)
+                if cm:
+                    img = absu(origin + '/', cm.group(2))
+                    break
+            if img.startswith('http'):
+                it['cover'] = img
+                got += 1
+        items = [x for x in items if x.get('cover')]
     ev['feed'] = len(items)
     if len(items) < 8:
         ev['why'] = 'feed %d < 8' % len(items)
@@ -360,7 +410,7 @@ def probe(cfg):
         if st2 != 200:
             ev['why'] = 'chapter %s' % st2
             return ev
-        raw = best_text(h2, (cfg.get('text') or {}).get('sel'))
+        raw = best_text(h2, text_sels(cfg))
         paras = paragraphs(raw, (cfg.get('text') or {}).get('noise'))
         nchars = sum(len(p) for p in paras)
         ev['textlen'] = nchars
