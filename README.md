@@ -60,3 +60,6 @@ coomer.js
 tools/make-index.mjs  生成索引（临时把脚本拷进 App 的 assets/sources 用官方 host 校验）
 tools/verify.mjs      一致性 + 实站校验
 ```
+## 发布注意（重要）
+
+jsDelivr 对 `@main` 分支最长缓存 12 小时。**每次 push 后必须执行** `bash tools/purge-cdn.sh`，否则 App 端仍会取到旧的 `index.json`（实测曾出现 CDN 返回 13 条、本地已 276 条的情况）。
