@@ -1,7 +1,7 @@
 (function () {
 const CFG = {
   "key": "manhuahotcom",
-  "name": "manhuahot.com",
+  "name": "ManhuaHot",
   "language": "en",
   "color": "#8E44AD",
   "homepage": "https://manhuahot.com",
