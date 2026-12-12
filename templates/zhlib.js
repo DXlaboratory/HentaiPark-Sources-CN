@@ -11,7 +11,7 @@ Park.register(Object.assign({}, CFG, {
   siteUrl(value) { return Park.url.site(this, value); },
 
   abs(value) {
-    const raw = String(value || '').trim();
+    const raw = this.normImg(String(value || '').trim());
     if (!raw || /^data:|^javascript:/i.test(raw)) return '';
     try {
       const fixed = raw.replace(/^\/\//, 'https://');
@@ -62,8 +62,15 @@ Park.register(Object.assign({}, CFG, {
     return '';
   },
 
+  normImg(u) {
+    return String(u || '').replace(/^http:\/\//i, 'https://');
+  },
+
   keepImg(u) {
-    if (!u || !/\.(jpe?g|png|webp|gif|avif|bmp)(\?|$)/i.test(u)) return false;
+    if (!u) return false;
+    const typed = /\.(jpe?g|png|webp|gif|avif|bmp)([!?#]|$)/i.test(u);
+    const bare = CFG.list.allowNoExt && !/\.(?:html?|php|css|js|json|xml|txt|apk|zip)([?#]|$)/i.test(u) && u.length > 32;
+    if (!typed && !bare) return false;
     if (CFG.list.coverSkip && new RegExp(CFG.list.coverSkip, 'i').test(u)) return false;
     if (/^https?:\/\/(?:127\.|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.|localhost)/i.test(u)) return false;
     return true;
@@ -161,24 +168,29 @@ Park.register(Object.assign({}, CFG, {
     return el ? String(el.getAttribute('content') || '').trim() : '';
   },
 
-  imgsIn(doc) {
+  imgsFrom(scope) {
     const out = [], seen = new Set();
-    let scopes = [doc];
+    for (const img of scope.querySelectorAll('img')) {
+      const u = this.abs(img.getAttribute('data-src') || img.getAttribute('data-lazy-src') || img.getAttribute('data-original')
+        || img.getAttribute('data-echo') || img.getAttribute('src') || '');
+      if (!u || seen.has(u) || !this.keepImg(u)) continue;
+      seen.add(u);
+      out.push(u);
+    }
+    return out;
+  },
+
+  imgsIn(doc) {
+    let best = this.imgsFrom(doc);
     for (const sel of (CFG.gallery && CFG.gallery.sel) || []) {
       let nodes;
       try { nodes = doc.querySelectorAll(sel); } catch (_) { continue; }
-      if (nodes.length) { scopes = Array.from(nodes); break; }
-    }
-    for (const scope of scopes) {
-      for (const img of scope.querySelectorAll('img')) {
-        const u = this.abs(img.getAttribute('data-src') || img.getAttribute('data-lazy-src') || img.getAttribute('data-original')
-          || img.getAttribute('data-echo') || img.getAttribute('src') || '');
-        if (!u || seen.has(u) || !this.keepImg(u)) continue;
-        seen.add(u);
-        out.push(u);
+      for (const n of nodes) {
+        const got = this.imgsFrom(n);
+        if (got.length > best.length) best = got;
       }
     }
-    return out;
+    return best;
   },
 
   async detail(value) {
@@ -246,7 +258,8 @@ Park.register(Object.assign({}, CFG, {
     const id = String(value || '').trim();
     const url = this.BASE + this.detailPath(id);
     const {doc} = await this.page(url);
-    const pages = this.imgsIn(doc).map(u => ({url: u, headers: {Referer: url}}));
+    const hdr = CFG.imageHeaders || {Referer: CFG.homepage || url};
+    const pages = this.imgsIn(doc).map(u => ({url: u, headers: hdr}));
     if (!pages.length) throw Park.error('PARSE', '没有解析到图片');
     return {pages};
   },

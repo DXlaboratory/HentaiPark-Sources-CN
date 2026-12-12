@@ -51,6 +51,30 @@
       "sha256": "b93277afe8b36211cb8a51f788dbd68cb313f1ef0fa06880a88a5df3f005ecec"
     },
     {
+      "key": "4khdcom",
+      "name": "4KHD 高清图集",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "gallery",
+      "description": "中文 cosplay/写真图集，支持最新与搜索",
+      "file": "4khdcom.js",
+      "apiVersion": 2,
+      "sha256": "f11bbeacc2b8d138667df14ca5724d324a2604ddf2c3b8bfd1cc57c933b0c607"
+    },
+    {
+      "key": "4kupnet",
+      "name": "4KUP 亚洲写真",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "gallery",
+      "description": "中文 cosplay/写真图集，支持最新与搜索",
+      "file": "4kupnet.js",
+      "apiVersion": 2,
+      "sha256": "263d98fd27167f24cfe1b418eb65244e54e5dd142ff21d73ae55b52efcdf3270"
+    },
+    {
       "key": "allporncomicio",
       "name": "Allporncomic | Top Trending Porn comics",
       "version": "0.2.0",
@@ -255,6 +279,66 @@
       "sha256": "a656a24575891a592d18b1321c8d88565a9060e2abc8b1346905e0159fbfb6e5"
     },
     {
+      "key": "biqu100",
+      "name": "笔趣100",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "novel",
+      "category": "novel",
+      "description": "中文小说站，支持最新、搜索与正文阅读",
+      "file": "biqu100.js",
+      "apiVersion": 2,
+      "sha256": "786568b824f3f2e7fc30f9a54522e358cbe27bd85e642a499dac03a06c40bd8e"
+    },
+    {
+      "key": "biquge520com",
+      "name": "笔趣阁 520",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "novel",
+      "category": "novel",
+      "description": "中文小说站，支持最新、搜索与正文阅读",
+      "file": "biquge520com.js",
+      "apiVersion": 2,
+      "sha256": "8279099a5c0f5f25f5119e34ac6f1842fe8d906e4b9662e2d039bfc85a185d26"
+    },
+    {
+      "key": "biquge7xyz",
+      "name": "笔趣阁 biquge7.xyz",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "novel",
+      "category": "novel",
+      "description": "中文小说站，支持最新、搜索与正文阅读",
+      "file": "biquge7xyz.js",
+      "apiVersion": 2,
+      "sha256": "694cae73ef524246f1ef766b388fdc89101f4466b11f0ada444683e7b24f2c61"
+    },
+    {
+      "key": "biquge9527",
+      "name": "笔趣阁 9527",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "novel",
+      "category": "novel",
+      "description": "中文小说站，支持最新、搜索与正文阅读",
+      "file": "biquge9527.js",
+      "apiVersion": 2,
+      "sha256": "d99208daf62e07b8e9d5916626ad6770a52ee709e08adf673e1e93b265651ee5"
+    },
+    {
+      "key": "biquges123",
+      "name": "笔趣阁 es123",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "novel",
+      "category": "novel",
+      "description": "中文小说站，支持最新、搜索与正文阅读",
+      "file": "biquges123.js",
+      "apiVersion": 2,
+      "sha256": "ded92054c2d8ef42dfb949e532074b7f35b9fbe24fae982817206dcc955ab780"
+    },
+    {
       "key": "bluelockmangacom",
       "name": "Blue Lock Manga Online",
       "version": "0.2.0",
@@ -265,6 +349,54 @@
       "file": "bluelockmangacom.js",
       "apiVersion": 2,
       "sha256": "7cd053067ae8d18b1a587f886a7228f9f2b99f6f59cdd25acde86d4d036233ec"
+    },
+    {
+      "key": "bqg5200",
+      "name": "笔趣阁 5200",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "novel",
+      "category": "novel",
+      "description": "中文小说站，支持最新、搜索与正文阅读",
+      "file": "bqg5200.js",
+      "apiVersion": 2,
+      "sha256": "b46f52c14a3dde117f891c7d6c23a273a8b86723acd162d35d6504ae60952d80"
+    },
+    {
+      "key": "bqgoknet",
+      "name": "笔趣阁 bqgok",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "novel",
+      "category": "novel",
+      "description": "中文小说站，支持最新、搜索与正文阅读",
+      "file": "bqgoknet.js",
+      "apiVersion": 2,
+      "sha256": "cf49065fbe7472c3af4482a338349464632be1146f4fa32f315d53bed23d9ff9"
+    },
+    {
+      "key": "bqgs77",
+      "name": "笔趣阁 s77",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "novel",
+      "category": "novel",
+      "description": "中文小说站，支持最新、搜索与正文阅读",
+      "file": "bqgs77.js",
+      "apiVersion": 2,
+      "sha256": "e440d6f38d2bd5ffda206dfa095fc183afc7f9c360073589cada0d20dca62409"
+    },
+    {
+      "key": "bqgxyz",
+      "name": "笔趣阁 bqg.xyz",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "novel",
+      "category": "novel",
+      "description": "中文小说站，支持最新、搜索与正文阅读",
+      "file": "bqgxyz.js",
+      "apiVersion": 2,
+      "sha256": "d2b32f855c4dd297b998d32e1c30fa4e8244ff2de4a797d4ef99bb38486a30c8"
     },
     {
       "key": "buddyporncom",
@@ -315,6 +447,18 @@
       "sha256": "2ad4342ac8d34667d5d084692800a37758318d2a9ea03acc907f0a2a3c79bd9f"
     },
     {
+      "key": "ciyuanbaoxiang",
+      "name": "次元宝箱",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "gallery",
+      "description": "中文 cosplay/写真图集，支持最新与搜索",
+      "file": "ciyuanbaoxiang.js",
+      "apiVersion": 2,
+      "sha256": "68aa07c6678f008b0c82b5c6614be048ca09f06f4291cb6e2dea0f1a768f9a46"
+    },
+    {
       "key": "cocomicco",
       "name": "Cocomic",
       "version": "0.2.0",
@@ -337,6 +481,18 @@
       "file": "comicunet.js",
       "apiVersion": 2,
       "sha256": "cd7b6b814b3c6a8b335055f09e0faa13b93488aadf29dd2ca2ac478dee7010f3"
+    },
+    {
+      "key": "cosmeitu",
+      "name": "COS美图社",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "gallery",
+      "description": "中文 cosplay/写真图集，支持最新与搜索",
+      "file": "cosmeitu.js",
+      "apiVersion": 2,
+      "sha256": "233325c50207a7a2e5f4a40b7e22318132506ff1d4d30e61b671b2aa0bec0845"
     },
     {
       "key": "cucumbermangacom",
@@ -2619,6 +2775,18 @@
       "sha256": "dd86c6e2c0f50972255d7b047703d5c8da73b7d37cce741507280bdc453cdb21"
     },
     {
+      "key": "piquge",
+      "name": "皮皮书屋 piquge",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "novel",
+      "category": "novel",
+      "description": "中文小说站，支持最新、搜索与正文阅读",
+      "file": "piquge.js",
+      "apiVersion": 2,
+      "sha256": "715cdcfb532fa88c30778265cd1c20ea8e722e6224cb80d76d28534d1569c9bc"
+    },
+    {
       "key": "planetoftoonscom",
       "name": "Planet Of Toons - ရုပ်ပြစာအုပ်များကို free ဖတ်ရှုနိုင်ပါတယ်။",
       "version": "0.2.0",
@@ -2749,6 +2917,30 @@
       "file": "porntncom.js",
       "apiVersion": 2,
       "sha256": "45cdb40e6a4caaca257338d5a9688bec5339294ddf18c684005679ea0deeea9c"
+    },
+    {
+      "key": "qbxsnet",
+      "name": "笔趣阁 qbxs",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "novel",
+      "category": "novel",
+      "description": "中文小说站，支持最新、搜索与正文阅读",
+      "file": "qbxsnet.js",
+      "apiVersion": 2,
+      "sha256": "86af5722e9843eeaf558acf9ff7abbc17db35a4c211d03d7caa47a6953b4d714"
+    },
+    {
+      "key": "qqxsw",
+      "name": "亲亲小说网 qqxsw",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "novel",
+      "category": "novel",
+      "description": "中文小说站，支持最新、搜索与正文阅读",
+      "file": "qqxsw.js",
+      "apiVersion": 2,
+      "sha256": "5e65184a7e2466674ae1873c535099686761397bb098a43952eb9f5459e29898"
     },
     {
       "key": "ragnarokscanlationorg",
@@ -3231,6 +3423,78 @@
       "sha256": "41ddf8ebb9545515f706db48cd185a855ec4ef24257c8b3ee713f425c3b88ff0"
     },
     {
+      "key": "xbiquge123",
+      "name": "新笔趣阁 123",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "novel",
+      "category": "novel",
+      "description": "中文小说站，支持最新、搜索与正文阅读",
+      "file": "xbiquge123.js",
+      "apiVersion": 2,
+      "sha256": "e69b2214839efa71c7ac87f517ee605e0b811a07b8694ae60cb2480d15ee0385"
+    },
+    {
+      "key": "xbiquge77",
+      "name": "新笔趣阁 77b",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "novel",
+      "category": "novel",
+      "description": "中文小说站，支持最新、搜索与正文阅读",
+      "file": "xbiquge77.js",
+      "apiVersion": 2,
+      "sha256": "a58036b65f37108c5859161d698e1c71a9243dd4938218f9b110d5cc60da623f"
+    },
+    {
+      "key": "xbqg666",
+      "name": "新笔趣阁 666",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "novel",
+      "category": "novel",
+      "description": "中文小说站，支持最新、搜索与正文阅读",
+      "file": "xbqg666.js",
+      "apiVersion": 2,
+      "sha256": "eb31fc527cbbaa61268e375662a97bb6cb5eed5036d899f1e4547305a09f0430"
+    },
+    {
+      "key": "xbqg77",
+      "name": "新笔趣阁 77",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "novel",
+      "category": "novel",
+      "description": "中文小说站，支持最新、搜索与正文阅读",
+      "file": "xbqg77.js",
+      "apiVersion": 2,
+      "sha256": "3d055604a2c9b87cedcbd6f932065a8d68d8606c1c1557674685f324e978607f"
+    },
+    {
+      "key": "xbqg777",
+      "name": "新笔趣阁 777",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "novel",
+      "category": "novel",
+      "description": "中文小说站，支持最新、搜索与正文阅读",
+      "file": "xbqg777.js",
+      "apiVersion": 2,
+      "sha256": "1891ff7d6fa03420aa8c21a184b7b7ac0a757f978f2155095eceac62aa26acfa"
+    },
+    {
+      "key": "xbqgs77",
+      "name": "新笔趣阁 s77",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "novel",
+      "category": "novel",
+      "description": "中文小说站，支持最新、搜索与正文阅读",
+      "file": "xbqgs77.js",
+      "apiVersion": 2,
+      "sha256": "5846c33ffd22824067be5b3d432ffc4ce9064d3ffc4edf83ad11d4a83ea33a8d"
+    },
+    {
       "key": "xcomicme",
       "name": "XCOMIC.ME :: Read Free Comic Online",
       "version": "0.2.0",
@@ -3313,6 +3577,18 @@
       "file": "zbporntv.js",
       "apiVersion": 2,
       "sha256": "707eb1af8cc2152242aae59729508738132a09ae266b634f4a435aae8165e694"
+    },
+    {
+      "key": "zhuenci",
+      "name": "追次元 zhuenci",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "comic",
+      "category": "gallery",
+      "description": "中文 cosplay/写真图集，支持最新与搜索",
+      "file": "zhuenci.js",
+      "apiVersion": 2,
+      "sha256": "fbcf324431ccbdf9049436cdfadb8cdb3bf3cc3e6446c098c2fc9a6f2102d381"
     }
   ]
 }

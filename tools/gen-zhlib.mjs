@@ -66,6 +66,8 @@ def strip(s):
 
 def absu(base, raw):
     raw = (raw or '').strip()
+    if raw.startswith('http://'):
+        raw = 'https://' + raw[7:]
     if not raw or raw.startswith('data:') or raw.startswith('javascript:'):
         return ''
     if raw.startswith('//'):
@@ -80,7 +82,9 @@ def absu(base, raw):
 def keep_img(u, cfg):
     if not u or PRIVATE.match(u):
         return False
-    if not re.search(r'\.(jpe?g|png|webp|gif|avif|bmp)(\?|$)', u, re.I):
+    typed = re.search(r'\.(jpe?g|png|webp|gif|avif|bmp)([!?#]|$)', u, re.I)
+    bare = (cfg.get('list') or {}).get('allowNoExt') and not re.search(r'\.(?:html?|php|css|js|json|xml|txt|apk|zip)([?#]|$)', u, re.I) and len(u) > 32
+    if not typed and not bare:
         return False
     skip = (cfg.get('list') or {}).get('coverSkip')
     if skip and re.search(skip, u, re.I):
@@ -197,14 +201,7 @@ def paragraphs(raw, noise):
         out.append(s)
     return out
 
-def extract_imgs(html, base, cfg):
-    g = cfg.get('gallery') or {}
-    scope = html
-    for sel in g.get('sel') or []:
-        blk = div_block(html, sel)
-        if blk:
-            scope = blk
-            break
+def imgs_of(scope, base, cfg):
     out, seen = [], set()
     for im in IMG_RE.finditer(scope):
         u = absu(base, img_src(im.group(0)))
@@ -213,6 +210,18 @@ def extract_imgs(html, base, cfg):
         seen.add(u)
         out.append(u)
     return out
+
+def extract_imgs(html, base, cfg):
+    g = cfg.get('gallery') or {}
+    best = imgs_of(html, base, cfg)
+    for sel in g.get('sel') or []:
+        blk = div_block(html, sel)
+        if not blk:
+            continue
+        got = imgs_of(blk, base, cfg)
+        if len(got) > len(best):
+            best = got
+    return best
 
 def fill(tpl, mp):
     def rep(m):
@@ -237,6 +246,15 @@ def probe(cfg):
     first = items[0]
     ev['sample'] = {'id': first['id'], 'title': first['title'][:40], 'cover': first['cover'][:90]}
     stc, ctc, cbl = probe_img(first['cover'], origin + '/')
+    tried = 0
+    while (stc not in (200, 206) or not ctc.startswith('image/')) and tried < 3 and tried + 1 < len(items):
+        tried += 1
+        alt = items[tried]
+        stc, ctc, cbl = probe_img(alt['cover'], base + fill((cfg.get('detail') or {}).get('path') or '/', {'id': alt['id']}))
+        if stc in (200, 206) and ctc.startswith('image/'):
+            first = alt
+            ev['sample'] = {'id': alt['id'], 'title': alt['title'][:40], 'cover': alt['cover'][:90]}
+            break
     ev['cover'] = '%s %s %d' % (stc, ctc, cbl)
     ev['coverOk'] = stc in (200, 206) and ctc.startswith('image/')
     if not ev['coverOk']:
@@ -270,6 +288,21 @@ def probe(cfg):
     if cfg['engine'] == 'gallery':
         ev['stage'] = 'chapter'
         imgs = extract_imgs(hd, origin, cfg)
+        dpl = (cfg.get('detail') or {}).get('path') or '/{id}/'
+        skip = 0
+        while not imgs and skip + 1 < len(items) and skip < 6:
+            skip += 1
+            nxt = items[skip]
+            nd = origin + fill(dpl, {'id': nxt['id']})
+            nsp, _, nbp, nhp = fetch(nd, origin + '/')
+            if nsp != 200 or not nhp:
+                continue
+            got = extract_imgs(nhp, origin, cfg)
+            if got:
+                first, durl, hd, imgs = nxt, nd, nhp, got
+                ev['detail'] = str(nsp)
+                ev['sample'] = {'id': nxt['id'], 'title': nxt['title'][:40], 'cover': nxt['cover'][:90]}
+                break
         tpl = (cfg.get('gallery') or {}).get('pageTpl')
         if tpl:
             for p in range(2, int((cfg.get('gallery') or {}).get('maxPage') or 15) + 1):
@@ -286,7 +319,11 @@ def probe(cfg):
         if not imgs:
             ev['why'] = 'chapter pages 0'
             return ev
-        sti, cti, bli = probe_img(imgs[0], durl)
+        sti, cti, bli = probe_img(imgs[0], origin + '/')
+        pi = 0
+        while (sti not in (200, 206) or not cti.startswith('image/')) and pi + 1 < len(imgs) and pi < 4:
+            pi += 1
+            sti, cti, bli = probe_img(imgs[pi], origin + '/')
         ev['img'] = '%s %s %d' % (sti, cti, bli)
         ev['imgOk'] = sti in (200, 206) and cti.startswith('image/')
         if not ev['imgOk']:
