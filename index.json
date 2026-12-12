@@ -3,64 +3,160 @@
   "apiVersion": 2,
   "sources": [
     {
+      "key": "anysex",
+      "name": "AnySex",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "anysex.js",
+      "apiVersion": 2,
+      "sha256": "51e29f0f077edda866b67be622cfd7a54215a0b00875ed81c0d127950281d933"
+    },
+    {
       "key": "coomer",
       "name": "Coomer",
       "version": "0.1.0",
-      "minAppVersion": "0.16.0",
+      "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "other",
       "description": "创作者公开镜像，按作者浏览作品与图集",
       "file": "coomer.js",
       "apiVersion": 2,
-      "sha256": "454fb0763117cd89e7b24742f095095cde63ff1af6e91b9f4c0c76fad782ebaa"
+      "sha256": "3a290109fb6e43637080cd9565555b58fff094016a32f67f83c77dece35d71bb"
+    },
+    {
+      "key": "drtuber",
+      "name": "DrTuber",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "drtuber.js",
+      "apiVersion": 2,
+      "sha256": "4c7207ef560751a03b9a9fa17ad10fe1aab70dc0c6f0d3cc046776590944938d"
     },
     {
       "key": "eighteen_av",
       "name": "18AV",
       "version": "0.1.0",
-      "minAppVersion": "0.16.0",
+      "minAppVersion": "0.15.6",
       "type": "video",
       "category": "jav",
       "description": "繁中AV目录，中文字幕、无码、素人与里番；播放走应用内网页",
       "file": "eighteen_av.js",
       "apiVersion": 2,
-      "sha256": "261ffd76c8b78074e049c6265f53ec34ab5d545b8d755265402c48aeff424f76"
+      "sha256": "c4a821264471e440ae46931f6d560528e07d680c005f864af60492e134897e83"
+    },
+    {
+      "key": "javbangers",
+      "name": "JavBangers",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "javbangers.js",
+      "apiVersion": 2,
+      "sha256": "310bd3eb1268e4563eb97d890d937cee85f963de5e0dea9e83702a431f5352fa"
     },
     {
       "key": "kemono",
       "name": "Kemono",
       "version": "0.1.0",
-      "minAppVersion": "0.16.0",
+      "minAppVersion": "0.15.6",
       "type": "comic",
       "category": "other",
       "description": "创作者公开镜像，按作者浏览作品与图集",
       "file": "kemono.js",
       "apiVersion": 2,
-      "sha256": "8fc01309690f7d5dfc366026bc123d99d998111884b3baff67172ee1fa11fb75"
+      "sha256": "57ed755b4669e24cbc0b4479b2324f6af40d448bd8a671eeb115153042b82547"
     },
     {
-      "key": "porntrex",
-      "name": "Porntrex",
+      "key": "nuvid",
+      "name": "NuVid",
       "version": "0.1.0",
-      "minAppVersion": "0.16.0",
+      "minAppVersion": "0.15.6",
       "type": "video",
       "category": "adult",
       "description": "综合成人视频，支持最新、热门与搜索",
-      "file": "porntrex.js",
+      "file": "nuvid.js",
       "apiVersion": 2,
-      "sha256": "1553df3bbad5a1c048e20d7b9890b9333d7b98508db5a7a979ee6c2ea8d8a4af"
+      "sha256": "b8579d5721d1bf74dc6b9eaf1f48cec0fdc5b5ee3b262eb45a977df1841e6e20"
+    },
+    {
+      "key": "pornheed",
+      "name": "PornHeed",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "pornheed.js",
+      "apiVersion": 2,
+      "sha256": "e1704f272adda005fd4f3e6a9198a444bddf89cba6877d4eb21344436b57e636"
+    },
+    {
+      "key": "pornwhite",
+      "name": "PornWhite",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "pornwhite.js",
+      "apiVersion": 2,
+      "sha256": "95a5f6ecedc3b49270127109193e242001f5b9865908d7a1582e3b3511b50afb"
+    },
+    {
+      "key": "viptube",
+      "name": "VipTube",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "viptube.js",
+      "apiVersion": 2,
+      "sha256": "c099838a66ade0fa9778cd4282b1b091188e50bce6b2810bc6ce42873b47fb57"
+    },
+    {
+      "key": "xcafe",
+      "name": "XCafe",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "xcafe.js",
+      "apiVersion": 2,
+      "sha256": "f4f39355f10d1f19fa568bbb01c7d711b52a1150e123a164eb4c1f08b212d6b1"
     },
     {
       "key": "xnxx",
       "name": "XNXX",
       "version": "0.1.0",
-      "minAppVersion": "0.16.0",
+      "minAppVersion": "0.15.6",
       "type": "video",
       "category": "adult",
       "description": "综合成人视频，支持月度排行、热门与搜索",
       "file": "xnxx.js",
       "apiVersion": 2,
-      "sha256": "329845389265d49b1370cec43b6b6a4258839fa66457ab3386cfdc99ff90d9b2"
+      "sha256": "182b34b6d24ac5a04165ff31b8979c02227f6885b0732407fc8247c8bf49299e"
+    },
+    {
+      "key": "zbporn",
+      "name": "ZBPorn",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "zbporn.js",
+      "apiVersion": 2,
+      "sha256": "17875d1f0d389e58a1a39bf27a56893d0f819cf2c4f695231d27ddcb6aa31c70"
     }
   ]
 }

@@ -9,11 +9,11 @@ Park.register({
     'ru': {'创作者公开镜像，按作者浏览作品与图集': 'Публичное зеркало авторов: работы и галереи по автору'},
     'ar': {'创作者公开镜像，按作者浏览作品与图集': 'مرآة عامة للمبدعين؛ تصفح الأعمال والمعارض حسب المؤلف'},
   },
-  key: 'kemono', name: 'Kemono', version: '0.1.0', minAppVersion: '0.16.0',
+  key: 'kemono', name: 'Kemono', version: '0.1.0', minAppVersion: '0.15.6',
   type: 'comic', category: 'other', language: 'en', color: '#6D4C41',
   homepage: 'https://kemono.cr',
   description: '创作者公开镜像，按作者浏览作品与图集',
-  domains: ['kemono.cr', 'n1.kemono.cr'],
+  domains: ['kemono.cr', 'img.kemono.cr'],
   network: {mode: 'native', vpnHint: true},
   imageHeaders: {Referer: 'https://kemono.cr/'},
   defaultFeed: 'recent',
@@ -21,7 +21,7 @@ Park.register({
   linkPatterns: ['kemono\\.cr/([a-z]+)/user/(\\d+)/post/(\\d+)'],
   idPattern: '^[a-z]{2,20}/[A-Za-z0-9_-]{1,64}/\\d{1,20}$',
   // 附件由 n1–n4 分片主机提供，条目自带 server 时以它为准；缺省用已知主机。
-  BASE: 'https://kemono.cr', DEFAULT_SERVER: 'https://n1.kemono.cr', _server: '',
+  BASE: 'https://kemono.cr', DEFAULT_SERVER: 'https://img.kemono.cr', _server: '',
 
   idValue(value) {
     const raw = String(value).trim().replace(/^\/+|\/+$/g, '');

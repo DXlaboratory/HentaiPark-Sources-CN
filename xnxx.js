@@ -9,7 +9,7 @@ Park.register({
     'ru': {'综合成人视频，支持月度排行、热门与搜索': 'Видео для взрослых: месячный рейтинг, популярное и поиск'},
     'ar': {'综合成人视频，支持月度排行、热门与搜索': 'فيديوهات للبالغين مع تصنيف شهري وشائع وبحث'},
   },
-  key: 'xnxx', name: 'XNXX', version: '0.1.0', minAppVersion: '0.16.0',
+  key: 'xnxx', name: 'XNXX', version: '0.1.0', minAppVersion: '0.15.6',
   type: 'video', category: 'adult', language: 'en', color: '#F7941D',
   homepage: 'https://www.xnxx.com',
   description: '综合成人视频，支持月度排行、热门与搜索',

@@ -9,7 +9,7 @@ Park.register({
     'ru': {'繁中AV目录，中文字幕、无码、素人与里番；播放走应用内网页': 'Каталог JAV на традиционном китайском; воспроизведение на встроенной веб-странице'},
     'ar': {'繁中AV目录，中文字幕、无码、素人与里番；播放走应用内网页': 'فهرس JAV بالصينية التقليدية؛ التشغيل عبر صفحة الويب داخل التطبيق'},
   },
-  key: 'eighteen_av', name: '18AV', version: '0.1.0', minAppVersion: '0.16.0',
+  key: 'eighteen_av', name: '18AV', version: '0.1.0', minAppVersion: '0.15.6',
   type: 'video', category: 'jav', language: 'zh-Hant', color: '#E53935',
   homepage: 'https://18av.mm-cg.com/zh/',
   description: '繁中AV目录，中文字幕、无码、素人与里番；播放走应用内网页',
