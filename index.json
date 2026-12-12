@@ -13,6 +13,114 @@
       "file": "eighteen_av.js",
       "apiVersion": 2,
       "sha256": "3519e06c9f018816827b342bcf26a307a3c861b533b2c286121a1c73d4525154"
+    },
+    {
+      "key": "gayxnowcom",
+      "name": "Free Gay Porn: HD XXX Videos",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "gayxnowcom.js",
+      "apiVersion": 2,
+      "sha256": "b1408bf4e307f9c36e3f30822b5fb8449880d0e30b8d96316f68e739114dc52e"
+    },
+    {
+      "key": "justporncom",
+      "name": "Just Free Porn Videos",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "justporncom.js",
+      "apiVersion": 2,
+      "sha256": "da70943813f31b85c9bbe9694a8074921aef1f7aea1751bd97245133201061c1"
+    },
+    {
+      "key": "pornbimbocom",
+      "name": "Free Porn Videos",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "pornbimbocom.js",
+      "apiVersion": 2,
+      "sha256": "17a1fda8725740875ed7b40d6b7ceda9c226fec902b1b5ce3bf9483cd9e77d0d"
+    },
+    {
+      "key": "teenager365to",
+      "name": "Teenager365 (+18)",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "teenager365to.js",
+      "apiVersion": 2,
+      "sha256": "f25dbf8f6032fe9ad254df734a7ac0e8f820a5e532a15af467a11275b8879ee4"
+    },
+    {
+      "key": "videosxgayscom",
+      "name": "Porno gay gratuit",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "videosxgayscom.js",
+      "apiVersion": 2,
+      "sha256": "5bec07eaaeb8787da7d4d52e754c262b53db2dd687cab335e9e8b9e49595ebef"
+    },
+    {
+      "key": "viralxxxporncom",
+      "name": "Viral XXX Videos and OnlyFans Leaks",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "viralxxxporncom.js",
+      "apiVersion": 2,
+      "sha256": "41daaf3f2e7477c6ccbbd1f0fc5e0a9828a0da1173c7cba1da0359e68cff5505"
+    },
+    {
+      "key": "watchpornto",
+      "name": "WatchPorn",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "watchpornto.js",
+      "apiVersion": 2,
+      "sha256": "b823b75b33ae906a55fa9c82db32c8f2f6010ba9a4efdcdfe19bfc687409a41b"
+    },
+    {
+      "key": "yesvidscom",
+      "name": "Yesvids",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "yesvidscom.js",
+      "apiVersion": 2,
+      "sha256": "2df2b6f9a71bdbb3d61746c43785f471a8b12fe253330326c2a5e4667b0b5fd3"
+    },
+    {
+      "key": "zbporn",
+      "name": "ZBPorn",
+      "version": "0.1.0",
+      "minAppVersion": "0.15.6",
+      "type": "video",
+      "category": "adult",
+      "description": "综合成人视频，支持最新、热门与搜索",
+      "file": "zbporn.js",
+      "apiVersion": 2,
+      "sha256": "17875d1f0d389e58a1a39bf27a56893d0f819cf2c4f695231d27ddcb6aa31c70"
     }
   ]
 }
