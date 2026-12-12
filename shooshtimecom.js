@@ -27,7 +27,7 @@ const CFG = {
   "searchMode": "path",
   "trailing": false,
   "linkPatterns": [
-    "shooshtime\\.com/videos/(\\d{1,9})/([^/?#]+)"
+    "shooshtime\\.com/video/(\\d{1,9})/([^/?#]+)"
   ],
   "idPattern": "^\\d{1,9}/[A-Za-z0-9_-]{1,240}$"
 };

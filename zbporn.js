@@ -25,7 +25,7 @@ const CFG = {
   "searchMode": "path",
   "trailing": false,
   "linkPatterns": [
-    "zbporn\\.com/videos/(\\d{1,9})/([^/?#]+)"
+    "zbporn\\.com/video/(\\d{1,9})/([^/?#]+)"
   ],
   "idPattern": "^\\d{1,9}/[A-Za-z0-9_-]{1,240}$"
 };
